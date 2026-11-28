@@ -195,15 +195,37 @@ const TRUZHENIKI_TYLA_MARKERS = [
   },
 ];
 const OSVOBOZHDENIYE_KALININA_MARKERS = [
-  { numeral: "XIII", left: "24.4%", top: "30.5%" },
-  { numeral: "XIV", left: "55.1%", top: "30.5%" },
-  { numeral: "XV", left: "82.3%", top: "30.5%" },
-  { numeral: "XVI", left: "24%", top: "51.4%" },
-  { numeral: "XVII", left: "50%", top: "51.1%" },
-  { numeral: "XVIII", left: "82.5%", top: "51.1%" },
-  { numeral: "XIX", left: "24.7%", top: "69.7%" },
-  { numeral: "XX", left: "51%", top: "69.7%" },
-  { numeral: "XXI", left: "80%", top: "69.7%" },
+  {
+    numeral: "XIII",
+    title: "Карта фронта",
+    image: "Osvobozhdeniye_Kalinina(12)_(XIII).jpg",
+    text: "Положение войск на Калининском фронте с 21 по 25 ноября 1941 года.",
+    disabled: true,
+    left: "24.4%",
+    top: "30.5%",
+  },
+  { numeral: "XIV", disabled: true, left: "55.1%", top: "30.5%" },
+  {
+    numeral: "XV",
+    title: "Оборонительная операция",
+    image: "Osvobozhdeniye_Kalinina(12)_(XV).jpg",
+    text: "Калининская оборонительная операция - с 10 октября по 4 декабря 1941 года.",
+    left: "82.3%",
+    top: "30.5%",
+  },
+  { numeral: "XVI", disabled: true, left: "24%", top: "51.4%" },
+  {
+    numeral: "XVII",
+    title: "Схема рейда",
+    image: "Osvobozhdeniye_Kalinina(12)_(XVII).jpg",
+    text: "Схема рейда 21 БТР, 17.10.1941",
+    left: "50%",
+    top: "51.1%",
+  },
+  { numeral: "XVIII", disabled: true, left: "82.5%", top: "51.1%" },
+  { numeral: "XIX", disabled: true, left: "24.7%", top: "69.7%" },
+  { numeral: "XX", disabled: true, left: "51%", top: "69.7%" },
+  { numeral: "XXI", disabled: true, left: "80%", top: "69.7%" },
 ];
 const ZAVIDOVO_DORMITORY_2_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XX)";
 const ZAVIDOVO_TEMPLE_INFO_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XXI)";
@@ -505,14 +527,14 @@ TRUZHENIKI_TYLA_MARKERS.forEach(({ numeral, title, detailTitle, image, textFile,
   });
 });
 
-OSVOBOZHDENIYE_KALININA_MARKERS.forEach(({ numeral }) => {
+OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(({ numeral, title, image, text }) => {
   const id = `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`;
-  EXHIBITS[id] = makeExhibit(id, `Раздел ${numeral}`, {
-    image: "Osvobozhdeniye_Kalinina(12).jpg",
+  EXHIBITS[id] = makeExhibit(id, title, {
+    image,
     preserveImageFormat: true,
     textFile: null,
     audioFile: null,
-    fallback: "Информация об этом разделе будет добавлена позже.",
+    fallback: text,
   });
 });
 
@@ -839,10 +861,11 @@ const SCENES = {
     title: "Освобождение Завидово",
     preserveImageFormat: true,
     spots: [],
-    romanNumerals: OSVOBOZHDENIYE_KALININA_MARKERS.map(({ numeral, left, top }) => ({
+    romanNumerals: OSVOBOZHDENIYE_KALININA_MARKERS.map(({ numeral, title, disabled, left, top }) => ({
       numeral,
-      title: numeral,
-      exhibitId: `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`,
+      title: title || numeral,
+      exhibitId: disabled ? null : `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`,
+      disabled: Boolean(disabled),
       left,
       top,
     })),
@@ -1688,9 +1711,10 @@ function addMapPinFocus(pin, container = mapMarkers) {
 }
 
 function renderSceneNumerals(container, numerals, blurSrc) {
-  (numerals || []).forEach(({ numeral, title, exhibitId, left, top }) => {
+  (numerals || []).forEach(({ numeral, title, exhibitId, left, top, disabled }) => {
     const button = document.createElement("button");
     button.type = "button";
+    button.disabled = Boolean(disabled);
     button.className = `scene-numeral-button${exhibitId ? " is-exhibit-link" : ""}`;
     const label = document.createElement("span");
     label.className = "scene-numeral-label";
@@ -1720,10 +1744,16 @@ async function openExhibit(id, blurSrc) {
   currentExhibitId = id;
   const isHeroPortrait = id === "Stend_about_Chechnya_Afghanistan_WWII(1)_(VI)";
   const isTruzhenikiTylaPhoto = isTruzhenikiTylaPhotoId(id);
+  const isOsvobozhdeniyeKalininaPhoto = isOsvobozhdeniyeKalininaPhotoId(id);
   const isStandPhoto = id.startsWith("Stend_about_Chechnya_Afghanistan_WWII(1)_");
   const isZavidovoHistoryPhoto = id.startsWith("Stend_about_Zavidovo_history(2)_");
   const canOpenFullView =
-    isTruzhenikiTylaPhoto || isStandPhoto || isZavidovoHistoryPhoto || Boolean(data.fullViewImage) || additionalImages.length > 0;
+    isTruzhenikiTylaPhoto ||
+    isOsvobozhdeniyeKalininaPhoto ||
+    isStandPhoto ||
+    isZavidovoHistoryPhoto ||
+    Boolean(data.fullViewImage) ||
+    additionalImages.length > 0;
   exhibit.classList.toggle("is-symbol-detail", id === "Gerb_RF(3)" || id === "Hymn_RF(4)");
   exhibit.classList.toggle("is-hymn-detail", id === "Hymn_RF(4)");
   exhibit.classList.toggle("is-flag-detail", id === "Flag_RF(2)");
@@ -2286,6 +2316,7 @@ function openScene(id) {
       id === TRUZHENIKI_TYLA_ID ||
       id === OSVOBOZHDENIYE_KALININA_ID
   );
+  scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);
@@ -2472,12 +2503,24 @@ function isTruzhenikiTylaPhotoId(id) {
   return typeof id === "string" && id.startsWith(`${TRUZHENIKI_TYLA_ID}_(`);
 }
 
+function isOsvobozhdeniyeKalininaPhotoId(id) {
+  return typeof id === "string" && id.startsWith(`${OSVOBOZHDENIYE_KALININA_ID}_(`);
+}
+
 function openCurrentExhibitFullView(event) {
   const data = EXHIBITS[currentExhibitId];
   const isTruzhenikiTylaPhoto = isTruzhenikiTylaPhotoId(currentExhibitId);
+  const isOsvobozhdeniyeKalininaPhoto = isOsvobozhdeniyeKalininaPhotoId(currentExhibitId);
   const isStandPhoto = currentExhibitId?.startsWith("Stend_about_Chechnya_Afghanistan_WWII(1)_");
   const isZavidovoHistoryPhoto = currentExhibitId?.startsWith("Stend_about_Zavidovo_history(2)_");
-  if (!data?.fullViewImage && !isTruzhenikiTylaPhoto && !isStandPhoto && !isZavidovoHistoryPhoto && !data?.additionalImages?.length) return;
+  if (
+    !data?.fullViewImage &&
+    !isTruzhenikiTylaPhoto &&
+    !isOsvobozhdeniyeKalininaPhoto &&
+    !isStandPhoto &&
+    !isZavidovoHistoryPhoto &&
+    !data?.additionalImages?.length
+  ) return;
   const image = event.currentTarget instanceof HTMLImageElement ? event.currentTarget : exhibitPhoto;
   const src = data.fullViewImage
     ? encodePath(IMAGE_DIR, data.fullViewImage)
