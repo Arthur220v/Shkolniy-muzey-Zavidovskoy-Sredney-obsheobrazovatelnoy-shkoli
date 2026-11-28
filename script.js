@@ -149,6 +149,7 @@ const ZAVIDOVO_COACHMEN_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XVII)";
 const ZAVIDOVO_LENINGRADSKAYA_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XVIII)";
 const ZAVIDOVO_CLUB_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XIX)";
 const TRUZHENIKI_TYLA_ID = "Truzheniki_tyla(10)";
+const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
 const TRUZHENIKI_TYLA_MARKERS = [
   { numeral: "I", title: "Труженики тыла - 2", image: "Truzheniki_tyla(10)_(I).jpg", left: "22.35%", top: "26.08%" },
   {
@@ -192,6 +193,17 @@ const TRUZHENIKI_TYLA_MARKERS = [
     left: "79.9%",
     top: "85.9%",
   },
+];
+const OSVOBOZHDENIYE_KALININA_MARKERS = [
+  { numeral: "XIII", left: "24.4%", top: "30.5%" },
+  { numeral: "XIV", left: "55.1%", top: "30.5%" },
+  { numeral: "XV", left: "82.3%", top: "30.5%" },
+  { numeral: "XVI", left: "24%", top: "51.4%" },
+  { numeral: "XVII", left: "50%", top: "51.1%" },
+  { numeral: "XVIII", left: "82.5%", top: "51.1%" },
+  { numeral: "XIX", left: "24.7%", top: "69.7%" },
+  { numeral: "XX", left: "51%", top: "69.7%" },
+  { numeral: "XXI", left: "80%", top: "69.7%" },
 ];
 const ZAVIDOVO_DORMITORY_2_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XX)";
 const ZAVIDOVO_TEMPLE_INFO_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XXI)";
@@ -493,6 +505,17 @@ TRUZHENIKI_TYLA_MARKERS.forEach(({ numeral, title, detailTitle, image, textFile,
   });
 });
 
+OSVOBOZHDENIYE_KALININA_MARKERS.forEach(({ numeral }) => {
+  const id = `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`;
+  EXHIBITS[id] = makeExhibit(id, `Раздел ${numeral}`, {
+    image: "Osvobozhdeniye_Kalinina(12).jpg",
+    preserveImageFormat: true,
+    textFile: null,
+    audioFile: null,
+    fallback: "Информация об этом разделе будет добавлена позже.",
+  });
+});
+
 [
   {
     numeral: "I",
@@ -723,12 +746,13 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     disabled: true,
   },
   {
-    title: "«Освобождение Калинина»",
+    title: "«Освобождение Завидово»",
     number: "12",
     color: "red",
     left: "34%",
     top: "35%",
-    disabled: true,
+    type: "scene",
+    id: OSVOBOZHDENIYE_KALININA_ID,
   },
   {
     title: "«Артефакты и записи»",
@@ -806,6 +830,19 @@ const SCENES = {
       numeral,
       title: title || numeral,
       exhibitId: `${TRUZHENIKI_TYLA_ID}_(${numeral})`,
+      left,
+      top,
+    })),
+  },
+  [OSVOBOZHDENIYE_KALININA_ID]: {
+    image: "Osvobozhdeniye_Kalinina(12).jpg",
+    title: "Освобождение Завидово",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: OSVOBOZHDENIYE_KALININA_MARKERS.map(({ numeral, left, top }) => ({
+      numeral,
+      title: numeral,
+      exhibitId: `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`,
       left,
       top,
     })),
@@ -2245,7 +2282,9 @@ function openScene(id) {
   if (!data) return;
   scene.classList.toggle(
     "is-numeral-button-scene",
-    id === "Stend_about_Zavidovo_history(2)" || id === TRUZHENIKI_TYLA_ID
+    id === "Stend_about_Zavidovo_history(2)" ||
+      id === TRUZHENIKI_TYLA_ID ||
+      id === OSVOBOZHDENIYE_KALININA_ID
   );
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
