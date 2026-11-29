@@ -2089,8 +2089,8 @@ footer {
 }
 
 .exhibit.is-lukin-detail .exhibit-photo {
-  width: min(100%, 520px);
-  max-height: 42vh;
+  width: min(100%, 680px);
+  max-height: 48vh;
   cursor: zoom-in;
 }
 

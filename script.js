@@ -200,7 +200,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Карта фронта",
     image: "Osvobozhdeniye_Kalinina(12)_(XIII).jpg",
     text: "Положение войск на Калининском фронте с 21 по 25 ноября 1941 года.",
-    left: "24.4%",
+    left: "22.4%",
     top: "30.5%",
   },
   {
@@ -208,7 +208,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Оккупация Калинина",
     image: "Osvobozhdeniye_Kalinina(12)_(XIV).jpg",
     audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XIV).mp3",
-    left: "45.1%",
+    left: "47.1%",
     top: "30.5%",
   },
   {
