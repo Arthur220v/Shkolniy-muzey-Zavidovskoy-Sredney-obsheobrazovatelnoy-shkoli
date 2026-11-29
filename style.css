@@ -2084,13 +2084,13 @@ footer {
 .exhibit.is-lukin-detail .exhibit-visual {
   grid-column: 1;
   grid-row: 1;
-  align-items: start;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
 }
 
 .exhibit.is-lukin-detail .exhibit-photo {
-  width: min(100%, 380px);
-  max-height: 32vh;
+  width: min(100%, 520px);
+  max-height: 42vh;
   cursor: zoom-in;
 }
 
@@ -2398,6 +2398,11 @@ body.modal-open {
 
   .exhibit.is-right-flag-detail .exhibit-copy {
     grid-row: 2;
+  }
+
+  .exhibit.is-lukin-detail .exhibit-photo {
+    width: min(100%, 300px);
+    max-height: 34vh;
   }
 
   .exhibit-photo {
