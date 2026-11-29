@@ -695,6 +695,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     top: "74%",
     type: "exhibit",
     id: "Yashik_Mozgovoy(2)",
+    labelPosition: "above",
   },
   {
     title: "Советское вооружение",
@@ -742,7 +743,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     disabled: true,
   },
   {
-    title: "«Они сражались за родину!»",
+    title: "Стенд - Они сражались за родину!",
     number: "9",
     color: "red",
     left: "20%",
@@ -750,7 +751,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     disabled: true,
   },
   {
-    title: "«Труженики тыла»",
+    title: "Стенд о тружениках тыла",
     number: "10",
     color: "red",
     left: "26.5%",
@@ -759,7 +760,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     id: TRUZHENIKI_TYLA_ID,
   },
   {
-    title: "«Освобождение Завидово»",
+    title: "Освобождение Завидово",
     number: "11",
     color: "red",
     left: "30.5%",
@@ -767,7 +768,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     disabled: true,
   },
   {
-    title: "«Освобождение Завидово»",
+    title: "Стенд об Освобождении Калинина",
     number: "12",
     color: "red",
     left: "34%",
@@ -776,7 +777,7 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     id: OSVOBOZHDENIYE_KALININA_ID,
   },
   {
-    title: "«Артефакты и записи»",
+    title: "Артефакты и записи",
     number: "13",
     color: "blue",
     left: "34%",
@@ -857,7 +858,7 @@ const SCENES = {
   },
   [OSVOBOZHDENIYE_KALININA_ID]: {
     image: "Osvobozhdeniye_Kalinina(12).jpg",
-    title: "Освобождение Завидово",
+    title: "Освобождение Калинина",
     preserveImageFormat: true,
     spots: [],
     romanNumerals: OSVOBOZHDENIYE_KALININA_MARKERS.map(({ numeral, title, disabled, left, top }) => ({
@@ -2113,7 +2114,6 @@ function renderRightLongitudinalMarkers() {
     glow.className = "pin-glow";
     const dot = document.createElement("span");
     dot.className = "pin-dot";
-    dot.textContent = item.number;
     const label = document.createElement("span");
     label.className = "pin-label";
     const title = document.createElement("span");
