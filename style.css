@@ -6020,6 +6020,12 @@ html[data-theme="light"] .scene.is-numeral-button-scene .scene-numeral-button:fo
 }
 
 @media (max-width: 560px) {
+  .tour-hint {
+    top: 0.65rem !important;
+    right: 0.45rem;
+    bottom: auto !important;
+  }
+
   .scene.is-numeral-button-scene .scene-numeral-button {
     width: 44px;
     height: 44px;
