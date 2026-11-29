@@ -208,7 +208,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Оккупация Калинина",
     image: "Osvobozhdeniye_Kalinina(12)_(XIV).jpg",
     audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XIV).mp3",
-    left: "49.1%",
+    left: "45.1%",
     top: "30.5%",
   },
   {
@@ -216,7 +216,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Оборонительная операция",
     image: "Osvobozhdeniye_Kalinina(12)_(XV).jpg",
     text: "Калининская оборонительная операция - с 10 октября по 4 декабря 1941 года.",
-    left: "76.3%",
+    left: "72.3%",
     top: "30.5%",
   },
   {
@@ -224,7 +224,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Освобождение Калинина",
     image: "Osvobozhdeniye_Kalinina(12)_(XVI).jpg",
     audioFile: "audio_Osvobozhdeniye_Kalinina(12)_(XVI).mp3",
-    left: "18%",
+    left: "14%",
     top: "51.4%",
   },
   {
@@ -240,7 +240,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Калининский фронт",
     image: "Osvobozhdeniye_Kalinina(12)_(XVIII).jpg",
     audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XVIII).mp3",
-    left: "76.5%",
+    left: "72.5%",
     top: "51.1%",
   },
   {
@@ -267,7 +267,7 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     title: "Танковый таран",
     image: "Osvobozhdeniye_Kalinina(12)_(XXI).jpg",
     text: "Столкновение Советского и немецкого танка.",
-    left: "74%",
+    left: "70%",
     top: "69.7%",
   },
 ];
