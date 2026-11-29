@@ -203,7 +203,14 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     left: "24.4%",
     top: "30.5%",
   },
-  { numeral: "XIV", disabled: true, left: "55.1%", top: "30.5%" },
+  {
+    numeral: "XIV",
+    title: "Оккупация Калинина",
+    image: "Osvobozhdeniye_Kalinina(12)_(XIV).jpg",
+    audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XIV).mp3",
+    left: "55.1%",
+    top: "30.5%",
+  },
   {
     numeral: "XV",
     title: "Оборонительная операция",
@@ -212,7 +219,14 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     left: "82.3%",
     top: "30.5%",
   },
-  { numeral: "XVI", disabled: true, left: "24%", top: "51.4%" },
+  {
+    numeral: "XVI",
+    title: "Освобождение Калинина",
+    image: "Osvobozhdeniye_Kalinina(12)_(XVI).jpg",
+    audioFile: "audio_Osvobozhdeniye_Kalinina(12)_(XVI).mp3",
+    left: "24%",
+    top: "51.4%",
+  },
   {
     numeral: "XVII",
     title: "Схема рейда",
@@ -221,10 +235,41 @@ const OSVOBOZHDENIYE_KALININA_MARKERS = [
     left: "50%",
     top: "51.1%",
   },
-  { numeral: "XVIII", disabled: true, left: "82.5%", top: "51.1%" },
-  { numeral: "XIX", disabled: true, left: "24.7%", top: "69.7%" },
-  { numeral: "XX", disabled: true, left: "51%", top: "69.7%" },
-  { numeral: "XXI", disabled: true, left: "80%", top: "69.7%" },
+  {
+    numeral: "XVIII",
+    title: "Калининский фронт",
+    image: "Osvobozhdeniye_Kalinina(12)_(XVIII).jpg",
+    audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XVIII).mp3",
+    left: "82.5%",
+    top: "51.1%",
+  },
+  {
+    numeral: "XIX",
+    title: "«На руинах»",
+    image: "Osvobozhdeniye_Kalinina(12)_(XIX).jpg",
+    textFile: "Osvobozhdeniye_Kalinina(12)_(XIX)_info_about_image.txt",
+    audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XIX)_info_about_image.mp3",
+    left: "24.7%",
+    top: "69.7%",
+  },
+  {
+    numeral: "XX",
+    title: "Лукин М.А",
+    detailTitle: "Лукин Михаил Алексеевич",
+    image: "Osvobozhdeniye_Kalinina(12)_(XX).jpg",
+    textFile: "Osvobozhdeniye_Kalinina(12)_(XX)_info_about_image.txt",
+    audioFile: "audio_for_Osvobozhdeniye_Kalinina(12)_(XX)_info_about_image.mp3",
+    left: "51%",
+    top: "69.7%",
+  },
+  {
+    numeral: "XXI",
+    title: "Танковый таран",
+    image: "Osvobozhdeniye_Kalinina(12)_(XXI).jpg",
+    text: "Столкновение Советского и немецкого танка.",
+    left: "80%",
+    top: "69.7%",
+  },
 ];
 const ZAVIDOVO_DORMITORY_2_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XX)";
 const ZAVIDOVO_TEMPLE_INFO_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XXI)";
@@ -526,16 +571,18 @@ TRUZHENIKI_TYLA_MARKERS.forEach(({ numeral, title, detailTitle, image, textFile,
   });
 });
 
-OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(({ numeral, title, image, text }) => {
+OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(
+  ({ numeral, title, detailTitle, image, text, textFile, audioFile }) => {
   const id = `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`;
-  EXHIBITS[id] = makeExhibit(id, title, {
+  EXHIBITS[id] = makeExhibit(id, detailTitle || title, {
     image,
     preserveImageFormat: true,
-    textFile: null,
-    audioFile: null,
+    textFile: textFile || null,
+    audioFile: typeof audioFile === "undefined" ? null : audioFile,
     fallback: text,
   });
-});
+  }
+);
 
 [
   {
