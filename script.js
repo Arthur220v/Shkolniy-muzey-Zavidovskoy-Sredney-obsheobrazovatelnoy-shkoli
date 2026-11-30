@@ -1165,6 +1165,8 @@ function encodePath(dir, file, preserveImageFormat = false) {
     file === "audio_for_museum_entrance_left_soviet_soldier_photo_info_about_image.mp3";
   const isUpdatedVaraksinoAudio = dir === AUDIO_DIR &&
     file === "audio_for_Bratskaya_mogila_v_derevne_Varaksino_(I)_info_about_image.mp3";
+  const isUpdatedMedicalDisplayAudio = dir === AUDIO_DIR &&
+    file === "audio_for_medicinskaya_vitrina(11)_info_about_image.mp3";
   const isUpdatedVaraksinoText = dir === TEXT_DIR &&
     file === "Bratskaya_mogila_v_derevne_Varaksino_(I)_info_about_image.txt";
   const isUpdatedZavidovoXXIV = dir === IMAGE_DIR &&
@@ -1174,8 +1176,9 @@ function encodePath(dir, file, preserveImageFormat = false) {
     : isUpdatedEntranceMap ? `${path}?v=20261108-2`
       : isUpdatedLongitudinalMap ? `${path}?v=20261127-longitudinal-1`
         : isUpdatedMotovilinAudio ? `${path}?v=20261118-1`
-          : isUpdatedVaraksinoAudio || isUpdatedVaraksinoText ? `${path}?v=20261115-2`
-            : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3` : path;
+          : isUpdatedMedicalDisplayAudio ? `${path}?v=20261130-1`
+            : isUpdatedVaraksinoAudio || isUpdatedVaraksinoText ? `${path}?v=20261115-2`
+              : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3` : path;
 }
 
 function createPanZoom(viewport, world) {
