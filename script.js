@@ -152,15 +152,15 @@ const TRUZHENIKI_TYLA_ID = "Truzheniki_tyla(10)";
 const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const SVO_STAND_MARKERS = [
-  { numeral: "XXII", left: "21.0%", top: "18.1%" },
-  { numeral: "XXV", left: "47.6%", top: "18.1%" },
-  { numeral: "XXVIII", left: "74.2%", top: "17.0%" },
-  { numeral: "XXIII", left: "21.1%", top: "32.5%" },
-  { numeral: "XXVI", left: "47.7%", top: "32.6%" },
-  { numeral: "XXIX", left: "74.2%", top: "29.6%" },
-  { numeral: "XXIV", left: "21.1%", top: "47.3%" },
-  { numeral: "XXVII", left: "49.6%", top: "46.4%" },
-  { numeral: "XXX", left: "74.3%", top: "46.4%" },
+  { numeral: "XXII", title: "Стецюх Д.В.", image: "Stend_ob_SVO(8)_(XXII).jpg", left: "21.0%", top: "18.1%" },
+  { numeral: "XXV", title: "На передовой", image: "Stend_ob_SVO(8)_(XXV).jpg", left: "47.6%", top: "18.1%" },
+  { numeral: "XXVIII", title: "Уроки мужества", image: "Stend_ob_SVO(8)_(XXVIII).jpg", left: "74.2%", top: "17.0%" },
+  { numeral: "XXIII", title: "Юность Стецюха Д.В.", image: "Stend_ob_SVO(8)._(XXIII).jpg", left: "21.1%", top: "32.5%" },
+  { numeral: "XXVI", title: "Награды Стецюха Д.В.", image: "Stend_ob_SVO(8)_(XXVI).jpg", left: "47.7%", top: "32.6%" },
+  { numeral: "XXIX", title: "Гуманитарная помощь", image: "Stend_ob_SVO(8)_(XXIX).jpg", left: "74.2%", top: "29.6%" },
+  { numeral: "XXIV", title: "Служба Стецюха Д.В.", image: "Stend_ob_SVO(8)_(XXIV).jpg", left: "21.1%", top: "47.3%" },
+  { numeral: "XXVII", title: "Письма солдатам", image: "Stend_ob_SVO(8)_(XXVII).jpg", left: "49.6%", top: "46.4%" },
+  { numeral: "XXX", title: "Помощь фронту", image: "Stend_ob_SVO(8)_(XXXI).jpg", left: "74.3%", top: "46.4%" },
 ];
 const TRUZHENIKI_TYLA_MARKERS = [
   { numeral: "I", title: "Труженики тыла - 2", image: "Truzheniki_tyla(10)_(I).jpg", left: "22.35%", top: "26.08%" },
@@ -852,10 +852,10 @@ const SCENES = {
     title: "Стенд, посвящённый участникам СВО",
     preserveImageFormat: true,
     spots: [],
-    romanNumerals: SVO_STAND_MARKERS.map(({ numeral, left, top }) => ({
+    romanNumerals: SVO_STAND_MARKERS.map(({ numeral, title, image, left, top }) => ({
       numeral,
-      title: numeral,
-      disabled: true,
+      title,
+      fullViewImage: image,
       left,
       top,
     })),
@@ -1784,7 +1784,7 @@ function addMapPinFocus(pin, container = mapMarkers) {
 }
 
 function renderSceneNumerals(container, numerals, blurSrc) {
-  (numerals || []).forEach(({ numeral, title, exhibitId, left, top, disabled }) => {
+  (numerals || []).forEach(({ numeral, title, exhibitId, fullViewImage, left, top, disabled }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.disabled = Boolean(disabled);
@@ -1795,9 +1795,22 @@ function renderSceneNumerals(container, numerals, blurSrc) {
     button.appendChild(label);
     button.style.left = left;
     button.style.top = top;
-    button.setAttribute("aria-label", exhibitId ? `Открыть информацию: ${title}` : `Раздел ${numeral} пока недоступен`);
-    button.setAttribute("aria-disabled", String(!exhibitId));
-    if (exhibitId) button.addEventListener("click", () => openExhibit(exhibitId, blurSrc));
+    button.setAttribute(
+      "aria-label",
+      disabled
+        ? `Раздел ${numeral} пока недоступен`
+        : fullViewImage
+          ? `Открыть фотографию на весь экран: ${title || numeral}`
+          : `Открыть информацию: ${title}`
+    );
+    button.setAttribute("aria-disabled", String(Boolean(disabled)));
+    if (fullViewImage) {
+      button.addEventListener("click", () => {
+        openImageLightbox(encodePath(IMAGE_DIR, fullViewImage, true), title || numeral);
+      });
+    } else if (exhibitId) {
+      button.addEventListener("click", () => openExhibit(exhibitId, blurSrc));
+    }
     container.appendChild(button);
   });
 }
