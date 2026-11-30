@@ -150,6 +150,18 @@ const ZAVIDOVO_LENINGRADSKAYA_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XVI
 const ZAVIDOVO_CLUB_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XIX)";
 const TRUZHENIKI_TYLA_ID = "Truzheniki_tyla(10)";
 const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
+const SVO_STAND_ID = "Stend_ob_SVO(8)";
+const SVO_STAND_MARKERS = [
+  { numeral: "XXII", left: "21.0%", top: "18.1%" },
+  { numeral: "XXV", left: "47.6%", top: "18.1%" },
+  { numeral: "XXVIII", left: "74.2%", top: "17.0%" },
+  { numeral: "XXIII", left: "21.1%", top: "32.5%" },
+  { numeral: "XXVI", left: "47.7%", top: "32.6%" },
+  { numeral: "XXIX", left: "74.2%", top: "29.6%" },
+  { numeral: "XXIV", left: "21.1%", top: "47.3%" },
+  { numeral: "XXVII", left: "49.6%", top: "46.4%" },
+  { numeral: "XXX", left: "74.3%", top: "46.4%" },
+];
 const TRUZHENIKI_TYLA_MARKERS = [
   { numeral: "I", title: "Труженики тыла - 2", image: "Truzheniki_tyla(10)_(I).jpg", left: "22.35%", top: "26.08%" },
   {
@@ -787,7 +799,8 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     left: "5%",
     top: "31%",
     labelPosition: "right",
-    disabled: true,
+    type: "scene",
+    id: SVO_STAND_ID,
   },
   {
     title: "Стенд - Они сражались за родину!",
@@ -834,6 +847,19 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
 ];
 
 const SCENES = {
+  [SVO_STAND_ID]: {
+    image: "Stend_ob_SVO(8).jpg",
+    title: "Стенд, посвящённый участникам СВО",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: SVO_STAND_MARKERS.map(({ numeral, left, top }) => ({
+      numeral,
+      title: numeral,
+      disabled: true,
+      left,
+      top,
+    })),
+  },
   "bratskiye_zakhoroneniya(6)": {
     image: "bratskiye_zakhoroneniya(6).jpg",
     title: "Стенд «Братские захоронения»",
@@ -2364,9 +2390,11 @@ function openScene(id) {
     "is-numeral-button-scene",
     id === "Stend_about_Zavidovo_history(2)" ||
       id === TRUZHENIKI_TYLA_ID ||
-      id === OSVOBOZHDENIYE_KALININA_ID
+      id === OSVOBOZHDENIYE_KALININA_ID ||
+      id === SVO_STAND_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
+  scene.classList.toggle("is-svo-scene", id === SVO_STAND_ID);
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);

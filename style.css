@@ -3473,6 +3473,15 @@ body.modal-open {
   opacity: 1;
 }
 
+.scene.is-svo-scene .scene-numeral-button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.scene.is-svo-scene .scene-numeral-button:disabled .scene-numeral-label {
+  opacity: 1;
+}
+
 .book-toolbar {
   position: absolute;
   top: 0.8rem;
