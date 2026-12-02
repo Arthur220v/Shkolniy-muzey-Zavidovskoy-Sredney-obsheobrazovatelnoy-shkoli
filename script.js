@@ -150,7 +150,66 @@ const ZAVIDOVO_LENINGRADSKAYA_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XVI
 const ZAVIDOVO_CLUB_EXHIBIT_ID = "Stend_about_Zavidovo_history(2)_(XIX)";
 const TRUZHENIKI_TYLA_ID = "Truzheniki_tyla(10)";
 const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
+const OSVOBOZHDENIYE_ZAVIDOVO_ID = "Stend_Osvobozhdeniye_Zavidovo(11)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
+const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
+  {
+    numeral: "XXII",
+    title: "ЛБС-Завидово",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXII).jpg",
+    text: "Линия боевого соприкосновения в районе Завидово - Новозавидовский",
+    left: "25%",
+    top: "42.3%",
+  },
+  {
+    numeral: "XXIII",
+    title: "Освобождение Завидово",
+    text: "Текстовый раздел стенда о событиях освобождения Завидово. На стенде указана дата: 16 декабря 1941 года.",
+    left: "22%",
+    top: "64.3%",
+    disabled: true,
+  },
+  {
+    numeral: "XXIV",
+    title: "«Фашисты — воры и убийцы»",
+    text: "На стенде размещён исторический материал под заголовком «Фашисты — воры и убийцы».",
+    left: "47%",
+    top: "44.9%",
+    disabled: true,
+  },
+  {
+    numeral: "XXV",
+    title: "В минуты отдыха..",
+    text: "Иллюстрация на стенде посвящена событиям Великой Отечественной войны.",
+    left: "47%",
+    top: "66.8%",
+    disabled: true,
+  },
+  {
+    numeral: "XXVI",
+    title: "Южный фронт",
+    text: "На нижней фотографии показан эпизод боевых действий.",
+    left: "49.5%",
+    top: "79.7%",
+    disabled: true,
+  },
+  {
+    numeral: "XXVII",
+    title: "ЛБС-Рябинки",
+    text: "На стенде представлена карта с обозначениями, относящимися к событиям освобождения Завидово.",
+    left: "74.4%",
+    top: "41.5%",
+    disabled: true,
+  },
+  {
+    numeral: "XXVIII",
+    title: "Исторический рассказ",
+    text: "Текстовый раздел стенда рассказывает об освобождении Завидово в годы Великой Отечественной войны.",
+    left: "71%",
+    top: "64.3%",
+    disabled: true,
+  },
+];
 const SVO_STAND_MARKERS = [
   { numeral: "XXII", title: "Стецюх Д.В.", image: "Stend_ob_SVO(8)_(XXII).jpg", left: "21.0%", top: "18.1%" },
   { numeral: "XXV", title: "На передовой", image: "Stend_ob_SVO(8)_(XXV).jpg", left: "47.6%", top: "18.1%" },
@@ -596,6 +655,19 @@ OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(
   }
 );
 
+OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, image, text }) => {
+  const id = `${OSVOBOZHDENIYE_ZAVIDOVO_ID}_(${numeral})`;
+  const exhibitImage = image || `${OSVOBOZHDENIYE_ZAVIDOVO_ID}.jpg`;
+  EXHIBITS[id] = makeExhibit(id, title, {
+    image: exhibitImage,
+    preserveImageFormat: true,
+    fullViewImage: exhibitImage,
+    textFile: null,
+    audioFile: null,
+    fallback: text,
+  });
+});
+
 [
   {
     numeral: "I",
@@ -825,7 +897,8 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     color: "red",
     left: "30.5%",
     top: "41%",
-    disabled: true,
+    type: "scene",
+    id: OSVOBOZHDENIYE_ZAVIDOVO_ID,
   },
   {
     title: "Стенд об Освобождении Калинина",
@@ -938,6 +1011,20 @@ const SCENES = {
       numeral,
       title: title || numeral,
       exhibitId: disabled ? null : `${OSVOBOZHDENIYE_KALININA_ID}_(${numeral})`,
+      disabled: Boolean(disabled),
+      left,
+      top,
+    })),
+  },
+  [OSVOBOZHDENIYE_ZAVIDOVO_ID]: {
+    image: `${OSVOBOZHDENIYE_ZAVIDOVO_ID}.jpg`,
+    title: "Освобождение Завидово",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.map(({ numeral, title, left, top, disabled }) => ({
+      numeral,
+      title,
+      exhibitId: disabled ? null : `${OSVOBOZHDENIYE_ZAVIDOVO_ID}_(${numeral})`,
       disabled: Boolean(disabled),
       left,
       top,
@@ -2407,6 +2494,7 @@ function openScene(id) {
     id === "Stend_about_Zavidovo_history(2)" ||
       id === TRUZHENIKI_TYLA_ID ||
       id === OSVOBOZHDENIYE_KALININA_ID ||
+    id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
       id === SVO_STAND_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
