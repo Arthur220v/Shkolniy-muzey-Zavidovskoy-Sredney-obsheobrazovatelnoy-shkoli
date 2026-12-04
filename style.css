@@ -2590,12 +2590,6 @@ body.modal-open {
   pointer-events: none;
 }
 
-.scene-photo[role="button"] {
-  pointer-events: auto;
-  cursor: zoom-in;
-  -webkit-tap-highlight-color: transparent;
-}
-
 .tour.is-open .map-frame {
   animation: mapArrive 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
