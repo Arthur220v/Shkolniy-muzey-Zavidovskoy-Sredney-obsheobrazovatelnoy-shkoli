@@ -1,7 +1,7 @@
 const IMAGE_DIR = "images/";
 const TEXT_DIR = "Texts/";
 const AUDIO_DIR = "Audio/";
-const TEXT_CACHE_VERSION = "20261125-1";
+const TEXT_CACHE_VERSION = "20261204-shkaf-utf8-1";
 const VALERIY_BIOGRAPHY_QUOTES = [
   "«В нашей семье, как и в остальных семьях, есть свои герои: наши деды, дяди (братья наших дедов) — все они вдохновляли, много героических рассказов про них»",
   "«А если мы найдём останки фашиста, что будем делать?»",
@@ -501,6 +501,12 @@ function audioFileForExhibit(key, textFile) {
 }
 
 Object.assign(EXHIBITS, {
+  "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
+    image: "Shkaf(5).jpg",
+    preserveImageFormat: true,
+    textFile: "Shkaf(5)_info_about_image.txt",
+    audioFile: "audio_for_Shkaf(5)_info_about_image.mp3",
+  }),
   "Putin_Vladimir_Vladimirovich(1)": makeExhibit("Putin_Vladimir_Vladimirovich(1)", "Президент Российской Федерации"),
   "Flag_RF(2)": makeExhibit("Flag_RF(2)", "Государственный флаг России"),
   "SVO_flag(1)": makeExhibit("SVO_flag(1)", "Российский флаг", {
@@ -805,12 +811,13 @@ const LONGITUDINAL_OBJECTS = [
     type: "exhibit",
   },
   {
+    id: "Shkaf(5)",
     title: "Шкаф",
     number: "5",
     color: "blue",
     left: "36.4%",
     top: "53.6%",
-    disabled: true,
+    type: "exhibit",
   },
 ];
 
