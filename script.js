@@ -1937,11 +1937,13 @@ async function openExhibit(id, blurSrc) {
   const isHeroPortrait = id === "Stend_about_Chechnya_Afghanistan_WWII(1)_(VI)";
   const isTruzhenikiTylaPhoto = isTruzhenikiTylaPhotoId(id);
   const isOsvobozhdeniyeKalininaPhoto = isOsvobozhdeniyeKalininaPhotoId(id);
+  const isOsvobozhdeniyeZavidovoPhoto = isOsvobozhdeniyeZavidovoPhotoId(id);
   const isStandPhoto = id.startsWith("Stend_about_Chechnya_Afghanistan_WWII(1)_");
   const isZavidovoHistoryPhoto = id.startsWith("Stend_about_Zavidovo_history(2)_");
   const canOpenFullView =
     isTruzhenikiTylaPhoto ||
     isOsvobozhdeniyeKalininaPhoto ||
+    isOsvobozhdeniyeZavidovoPhoto ||
     isStandPhoto ||
     isZavidovoHistoryPhoto ||
     Boolean(data.fullViewImage) ||
@@ -2519,6 +2521,19 @@ function openScene(id) {
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);
   scenePhoto.alt = data.title;
+  scenePhoto.removeEventListener("click", openScenePhotoFullView);
+  scenePhoto.removeEventListener("keydown", openScenePhotoFullViewKeydown);
+  if (id === OSVOBOZHDENIYE_ZAVIDOVO_ID) {
+    scenePhoto.setAttribute("role", "button");
+    scenePhoto.setAttribute("tabindex", "0");
+    scenePhoto.setAttribute("aria-label", `Открыть фотографию на весь экран: ${data.title}`);
+    scenePhoto.addEventListener("click", openScenePhotoFullView);
+    scenePhoto.addEventListener("keydown", openScenePhotoFullViewKeydown);
+  } else {
+    scenePhoto.removeAttribute("role");
+    scenePhoto.removeAttribute("tabindex");
+    scenePhoto.removeAttribute("aria-label");
+  }
   renderNestedMarkers(
     sceneMarkers,
     data.spots,
@@ -2534,6 +2549,16 @@ function openScene(id) {
       if (requestId === sceneRequestId) scene.classList.add("is-open");
     });
   });
+}
+
+function openScenePhotoFullView() {
+  openImageLightbox(scenePhoto.currentSrc || scenePhoto.src, scenePhoto.alt);
+}
+
+function openScenePhotoFullViewKeydown(event) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  openScenePhotoFullView();
 }
 
 function closeScene() {
@@ -2705,16 +2730,22 @@ function isOsvobozhdeniyeKalininaPhotoId(id) {
   return typeof id === "string" && id.startsWith(`${OSVOBOZHDENIYE_KALININA_ID}_(`);
 }
 
+function isOsvobozhdeniyeZavidovoPhotoId(id) {
+  return typeof id === "string" && id.startsWith(`${OSVOBOZHDENIYE_ZAVIDOVO_ID}_(`);
+}
+
 function openCurrentExhibitFullView(event) {
   const data = EXHIBITS[currentExhibitId];
   const isTruzhenikiTylaPhoto = isTruzhenikiTylaPhotoId(currentExhibitId);
   const isOsvobozhdeniyeKalininaPhoto = isOsvobozhdeniyeKalininaPhotoId(currentExhibitId);
+  const isOsvobozhdeniyeZavidovoPhoto = isOsvobozhdeniyeZavidovoPhotoId(currentExhibitId);
   const isStandPhoto = currentExhibitId?.startsWith("Stend_about_Chechnya_Afghanistan_WWII(1)_");
   const isZavidovoHistoryPhoto = currentExhibitId?.startsWith("Stend_about_Zavidovo_history(2)_");
   if (
     !data?.fullViewImage &&
     !isTruzhenikiTylaPhoto &&
     !isOsvobozhdeniyeKalininaPhoto &&
+    !isOsvobozhdeniyeZavidovoPhoto &&
     !isStandPhoto &&
     !isZavidovoHistoryPhoto &&
     !data?.additionalImages?.length
