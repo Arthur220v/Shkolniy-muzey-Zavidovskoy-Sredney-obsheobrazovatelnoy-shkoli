@@ -165,7 +165,7 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
     numeral: "XXIII",
     title: "Во время оккупации",
     image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIII).jpg",
-    text: "Текстовый раздел стенда о событиях освобождения Завидово. На стенде указана дата: 16 декабря 1941 года.",
+    text: "",
     left: "22%",
     top: "64.3%",
   },
@@ -181,18 +181,20 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   {
     numeral: "XXV",
     title: "В минуты отдыха..",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXV).jpg",
+    textFile: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXV)_info_about_image.txt",
     text: "Иллюстрация на стенде посвящена событиям Великой Отечественной войны.",
     left: "47%",
     top: "66.8%",
-    disabled: true,
   },
   {
     numeral: "XXVI",
     title: "Южный фронт",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVI).jpg",
+    textFile: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVI)_info_about_image.txt",
     text: "На нижней фотографии показан эпизод боевых действий.",
     left: "49.5%",
     top: "79.7%",
-    disabled: true,
   },
   {
     numeral: "XXVII",
@@ -204,11 +206,13 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   },
   {
     numeral: "XXVIII",
-    title: "Исторический рассказ",
+    title: "Успенская церковь",
+    detailTitle: "Успенская церковь во время оккупации",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVIII).jpg",
+    audioFile: "audio_for_Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVIII).mp3",
     text: "Текстовый раздел стенда рассказывает об освобождении Завидово в годы Великой Отечественной войны.",
     left: "71%",
     top: "64.3%",
-    disabled: true,
   },
 ];
 const SVO_STAND_MARKERS = [
@@ -656,14 +660,14 @@ OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(
   }
 );
 
-OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, image, text, audioFile }) => {
+OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, detailTitle, image, textFile, text, audioFile }) => {
   const id = `${OSVOBOZHDENIYE_ZAVIDOVO_ID}_(${numeral})`;
   const exhibitImage = image || `${OSVOBOZHDENIYE_ZAVIDOVO_ID}.jpg`;
-  EXHIBITS[id] = makeExhibit(id, title, {
+  EXHIBITS[id] = makeExhibit(id, detailTitle || title, {
     image: exhibitImage,
     preserveImageFormat: true,
     fullViewImage: exhibitImage,
-    textFile: null,
+    textFile: textFile || null,
     audioFile: audioFile || null,
     fallback: text,
   });
