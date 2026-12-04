@@ -2745,7 +2745,7 @@ function openCurrentExhibitFullView(event) {
   ) return;
   const image = event.currentTarget instanceof HTMLImageElement ? event.currentTarget : exhibitPhoto;
   const src = data.fullViewImage
-    ? encodePath(IMAGE_DIR, data.fullViewImage)
+    ? encodePath(IMAGE_DIR, data.fullViewImage, data.preserveImageFormat)
     : image.currentSrc || image.src;
   openImageLightbox(src, image.alt);
 }
