@@ -165,6 +165,7 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
     numeral: "XXIII",
     title: "Во время оккупации",
     image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIII).jpg",
+    audioFile: "audio_for_Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIII).mp3",
     text: "",
     left: "22%",
     top: "64.3%",
@@ -179,9 +180,10 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   },
   {
     numeral: "XXV",
-    title: "В минуты отдыха..",
+    title: "В минуты отдыха",
     image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXV).jpg",
     textFile: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXV)_info_about_image.txt",
+    audioFile: "audio_for_Stend_Osvobozhdeniye_Zavidovo(11)_(XXXV)_info_about_image.mp3",
     text: "Иллюстрация на стенде посвящена событиям Великой Отечественной войны.",
     left: "47%",
     top: "66.8%",
@@ -191,6 +193,7 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
     title: "Южный фронт",
     image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVI).jpg",
     textFile: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVI)_info_about_image.txt",
+    audioFile: "audio_for_Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVI)_info_about_image.mp3",
     text: "На нижней фотографии показан эпизод боевых действий.",
     left: "49.5%",
     top: "79.7%",
@@ -1261,6 +1264,8 @@ function encodePath(dir, file, preserveImageFormat = false) {
     file === "Bratskaya_mogila_v_derevne_Varaksino_(I)_info_about_image.txt";
   const isUpdatedZavidovoXXIV = dir === IMAGE_DIR &&
     file === "Stend_about_Zavidovo_history(2)_(XXIV).jpg";
+  const isUpdatedZavidovoStandAudio = dir === AUDIO_DIR &&
+    /^audio_for_Stend_Osvobozhdeniye_Zavidovo\(11\)_\((?:XXXIII|XXXV|XXXVI)\)/.test(file);
   return isUpdatedMemoryDisplay
     ? `${path}?v=20261108-1`
     : isUpdatedEntranceMap ? `${path}?v=20261108-2`
@@ -1268,7 +1273,8 @@ function encodePath(dir, file, preserveImageFormat = false) {
         : isUpdatedMotovilinAudio ? `${path}?v=20261118-1`
           : isUpdatedMedicalDisplayAudio ? `${path}?v=20261130-1`
             : isUpdatedVaraksinoAudio || isUpdatedVaraksinoText ? `${path}?v=20261115-2`
-              : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3` : path;
+              : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3`
+                : isUpdatedZavidovoStandAudio ? `${path}?v=20261204-zavidovo-stand-1` : path;
 }
 
 function createPanZoom(viewport, world) {
