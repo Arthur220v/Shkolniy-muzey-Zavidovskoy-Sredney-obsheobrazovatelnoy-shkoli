@@ -163,19 +163,20 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   },
   {
     numeral: "XXIII",
-    title: "Освобождение Завидово",
+    title: "Во время оккупации",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIII).jpg",
     text: "Текстовый раздел стенда о событиях освобождения Завидово. На стенде указана дата: 16 декабря 1941 года.",
     left: "22%",
     top: "64.3%",
-    disabled: true,
   },
   {
     numeral: "XXIV",
     title: "«Фашисты — воры и убийцы»",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIV).jpg",
     text: "На стенде размещён исторический материал под заголовком «Фашисты — воры и убийцы».",
+    audioFile: "audio_for_Stend_Osvobozhdeniye_Zavidovo(11)_(XXXIV).mp3",
     left: "47%",
     top: "44.9%",
-    disabled: true,
   },
   {
     numeral: "XXV",
@@ -196,10 +197,10 @@ const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   {
     numeral: "XXVII",
     title: "ЛБС-Рябинки",
-    text: "На стенде представлена карта с обозначениями, относящимися к событиям освобождения Завидово.",
+    image: "Stend_Osvobozhdeniye_Zavidovo(11)_(XXXVII).jpg",
+    text: "Линия боевого соприкосновения в районе Рябинки - Архангельское.",
     left: "74.4%",
     top: "41.5%",
-    disabled: true,
   },
   {
     numeral: "XXVIII",
@@ -655,7 +656,7 @@ OSVOBOZHDENIYE_KALININA_MARKERS.filter(({ disabled }) => !disabled).forEach(
   }
 );
 
-OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, image, text }) => {
+OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, image, text, audioFile }) => {
   const id = `${OSVOBOZHDENIYE_ZAVIDOVO_ID}_(${numeral})`;
   const exhibitImage = image || `${OSVOBOZHDENIYE_ZAVIDOVO_ID}.jpg`;
   EXHIBITS[id] = makeExhibit(id, title, {
@@ -663,7 +664,7 @@ OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, image, text }) => {
     preserveImageFormat: true,
     fullViewImage: exhibitImage,
     textFile: null,
-    audioFile: null,
+    audioFile: audioFile || null,
     fallback: text,
   });
 });
