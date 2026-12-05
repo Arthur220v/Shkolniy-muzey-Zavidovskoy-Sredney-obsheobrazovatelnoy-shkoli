@@ -2101,6 +2101,32 @@ footer {
   text-align: left;
 }
 
+.exhibit.is-oni-photo-detail .exhibit-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.exhibit.is-oni-photo-detail .exhibit-visual {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  align-items: center;
+  justify-content: center;
+}
+
+.exhibit.is-oni-photo-detail .exhibit-photo {
+  width: min(100%, 360px);
+  max-height: 34vh;
+  cursor: zoom-in;
+}
+
+.exhibit.is-oni-photo-detail .exhibit-copy {
+  grid-column: 1;
+  grid-row: 2;
+  justify-content: flex-start;
+  text-align: left;
+}
+
 .exhibit-text {
   margin: 0;
   font-size: 1.05rem;

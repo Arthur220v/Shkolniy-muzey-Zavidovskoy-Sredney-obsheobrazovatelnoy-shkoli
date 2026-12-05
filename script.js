@@ -1995,6 +1995,10 @@ async function openExhibit(id, blurSrc) {
   exhibit.classList.toggle("is-right-flag-detail", id === "SVO_flag(1)");
   exhibit.classList.toggle("is-biography-detail", isHeroPortrait);
   exhibit.classList.toggle(
+    "is-oni-photo-detail",
+    typeof id === "string" && id.startsWith(`${ONI_SRAZHALIS_ZA_RODINU_ID}_(`)
+  );
+  exhibit.classList.toggle(
     "is-lukin-detail",
     id === `${OSVOBOZHDENIYE_KALININA_ID}_(XX)`
   );
