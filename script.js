@@ -699,9 +699,7 @@ ONI_SRAZHALIS_ZA_RODINU_MARKERS.filter(({ disabled }) => !disabled).forEach(
       preserveImageFormat: true,
       fullViewImage: image,
       textFile: `Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.txt`,
-      audioFile: numeral === "XLI"
-        ? null
-        : `audio_for_Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.mp3`,
+      audioFile: `audio_for_Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.mp3`,
     });
   }
 );
