@@ -157,8 +157,8 @@ const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
   { numeral: "XLI", title: "Петухов Н.В.", detailTitle: "Петухов Николай Васильевич", left: "16.9%", top: "71.72%" },
-  { numeral: "XLII", title: "Раздел XLII", left: "49%", top: "26.1%", disabled: true },
-  { numeral: "XLIII", title: "Раздел XLIII", left: "81.5%", top: "28.2%", disabled: true },
+  { numeral: "XLII", title: "Вечерняя Москва", image: "Oni_srazhalis_za_rodinu(9)_(XLII).jpg", left: "49%", top: "26.1%" },
+  { numeral: "XLIII", title: "Участники ВОВ", image: "Oni_srazhalis_za_rodinu(9)_(XLIII).jpg", left: "81.5%", top: "28.2%" },
   { numeral: "XLIV", title: "Раздел XLIV", left: "81.5%", top: "49.7%", disabled: true },
   { numeral: "XLV", title: "Раздел XLV", left: "81.5%", top: "71.3%", disabled: true },
 ];
@@ -690,7 +690,7 @@ OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, detailTitle, image, t
   });
 });
 
-ONI_SRAZHALIS_ZA_RODINU_MARKERS.filter(({ disabled }) => !disabled).forEach(
+ONI_SRAZHALIS_ZA_RODINU_MARKERS.filter(({ disabled, image }) => !disabled && !image).forEach(
   ({ numeral, detailTitle, title }) => {
     const id = `${ONI_SRAZHALIS_ZA_RODINU_ID}_(${numeral})`;
     const image = `Oni_srazhalis_za_rodinu(9)_(${numeral}).jpg`;
@@ -976,10 +976,11 @@ const SCENES = {
     title: "Стенд «Они сражались за родину!»",
     preserveImageFormat: true,
     spots: [],
-    romanNumerals: ONI_SRAZHALIS_ZA_RODINU_MARKERS.map(({ numeral, title, left, top, disabled }) => ({
+    romanNumerals: ONI_SRAZHALIS_ZA_RODINU_MARKERS.map(({ numeral, title, image, left, top, disabled }) => ({
       numeral,
       title,
-      exhibitId: disabled ? null : `${ONI_SRAZHALIS_ZA_RODINU_ID}_(${numeral})`,
+      exhibitId: disabled || image ? null : `${ONI_SRAZHALIS_ZA_RODINU_ID}_(${numeral})`,
+      fullViewImage: image || null,
       disabled: Boolean(disabled),
       left,
       top,
