@@ -152,6 +152,16 @@ const TRUZHENIKI_TYLA_ID = "Truzheniki_tyla(10)";
 const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
 const OSVOBOZHDENIYE_ZAVIDOVO_ID = "Stend_Osvobozhdeniye_Zavidovo(11)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
+const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
+const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
+  { numeral: "XXXIX", title: "Раздел XXXIX", left: "15.2%", top: "26.5%", disabled: true },
+  { numeral: "XL", title: "Раздел XL", left: "16.9%", top: "47.25%", disabled: true },
+  { numeral: "XLI", title: "Раздел XLI", left: "16.9%", top: "71.72%", disabled: true },
+  { numeral: "XLII", title: "Раздел XLII", left: "49%", top: "26.1%", disabled: true },
+  { numeral: "XLIII", title: "Раздел XLIII", left: "81.5%", top: "28.2%", disabled: true },
+  { numeral: "XLIV", title: "Раздел XLIV", left: "81.5%", top: "49.7%", disabled: true },
+  { numeral: "XLV", title: "Раздел XLV", left: "81.5%", top: "71.3%", disabled: true },
+];
 const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   {
     numeral: "XXII",
@@ -893,7 +903,8 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
     color: "red",
     left: "20%",
     top: "34%",
-    disabled: true,
+    type: "scene",
+    id: ONI_SRAZHALIS_ZA_RODINU_ID,
   },
   {
     title: "Стенд о тружениках тыла",
@@ -942,6 +953,20 @@ const SCENES = {
       numeral,
       title,
       fullViewImage: image,
+      left,
+      top,
+    })),
+  },
+  [ONI_SRAZHALIS_ZA_RODINU_ID]: {
+    image: "Oni_srazhalis_za_rodinu(9).jpg",
+    title: "Стенд «Они сражались за родину!»",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: ONI_SRAZHALIS_ZA_RODINU_MARKERS.map(({ numeral, title, left, top, disabled }) => ({
+      numeral,
+      title,
+      exhibitId: disabled ? null : `${ONI_SRAZHALIS_ZA_RODINU_ID}_(${numeral})`,
+      disabled: Boolean(disabled),
       left,
       top,
     })),
