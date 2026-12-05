@@ -154,7 +154,7 @@ const OSVOBOZHDENIYE_ZAVIDOVO_ID = "Stend_Osvobozhdeniye_Zavidovo(11)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
-  { numeral: "XXXIX", title: "Раздел XXXIX", left: "15.2%", top: "26.5%", disabled: true },
+  { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Раздел XL", left: "16.9%", top: "47.25%", disabled: true },
   { numeral: "XLI", title: "Раздел XLI", left: "16.9%", top: "71.72%", disabled: true },
   { numeral: "XLII", title: "Раздел XLII", left: "49%", top: "26.1%", disabled: true },
@@ -689,6 +689,20 @@ OSVOBOZHDENIYE_ZAVIDOVO_MARKERS.forEach(({ numeral, title, detailTitle, image, t
     fallback: text,
   });
 });
+
+ONI_SRAZHALIS_ZA_RODINU_MARKERS.filter(({ disabled }) => !disabled).forEach(
+  ({ numeral, detailTitle, title }) => {
+    const id = `${ONI_SRAZHALIS_ZA_RODINU_ID}_(${numeral})`;
+    const image = `Oni_srazhalis_za_rodinu(9)_(${numeral}).jpg`;
+    EXHIBITS[id] = makeExhibit(id, detailTitle || title, {
+      image,
+      preserveImageFormat: true,
+      fullViewImage: image,
+      textFile: `Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.txt`,
+      audioFile: `audio_for_Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.mp3`,
+    });
+  }
+);
 
 [
   {
