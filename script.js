@@ -155,8 +155,8 @@ const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
-  { numeral: "XL", title: "Раздел XL", left: "16.9%", top: "47.25%", disabled: true },
-  { numeral: "XLI", title: "Раздел XLI", left: "16.9%", top: "71.72%", disabled: true },
+  { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
+  { numeral: "XLI", title: "Петухов Н.В.", detailTitle: "Петухов Николай Васильевич", left: "16.9%", top: "71.72%" },
   { numeral: "XLII", title: "Раздел XLII", left: "49%", top: "26.1%", disabled: true },
   { numeral: "XLIII", title: "Раздел XLIII", left: "81.5%", top: "28.2%", disabled: true },
   { numeral: "XLIV", title: "Раздел XLIV", left: "81.5%", top: "49.7%", disabled: true },
@@ -699,7 +699,9 @@ ONI_SRAZHALIS_ZA_RODINU_MARKERS.filter(({ disabled }) => !disabled).forEach(
       preserveImageFormat: true,
       fullViewImage: image,
       textFile: `Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.txt`,
-      audioFile: `audio_for_Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.mp3`,
+      audioFile: numeral === "XLI"
+        ? null
+        : `audio_for_Oni_srazhalis_za_rodinu(9)_(${numeral})_info_about_image.mp3`,
     });
   }
 );
