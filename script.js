@@ -2521,19 +2521,9 @@ function openScene(id) {
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);
   scenePhoto.alt = data.title;
-  scenePhoto.removeEventListener("click", openScenePhotoFullView);
-  scenePhoto.removeEventListener("keydown", openScenePhotoFullViewKeydown);
-  if (id === OSVOBOZHDENIYE_ZAVIDOVO_ID) {
-    scenePhoto.setAttribute("role", "button");
-    scenePhoto.setAttribute("tabindex", "0");
-    scenePhoto.setAttribute("aria-label", `Открыть фотографию на весь экран: ${data.title}`);
-    scenePhoto.addEventListener("click", openScenePhotoFullView);
-    scenePhoto.addEventListener("keydown", openScenePhotoFullViewKeydown);
-  } else {
-    scenePhoto.removeAttribute("role");
-    scenePhoto.removeAttribute("tabindex");
-    scenePhoto.removeAttribute("aria-label");
-  }
+  scenePhoto.removeAttribute("role");
+  scenePhoto.removeAttribute("tabindex");
+  scenePhoto.removeAttribute("aria-label");
   renderNestedMarkers(
     sceneMarkers,
     data.spots,
@@ -2549,16 +2539,6 @@ function openScene(id) {
       if (requestId === sceneRequestId) scene.classList.add("is-open");
     });
   });
-}
-
-function openScenePhotoFullView() {
-  openImageLightbox(scenePhoto.currentSrc || scenePhoto.src, scenePhoto.alt);
-}
-
-function openScenePhotoFullViewKeydown(event) {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  event.preventDefault();
-  openScenePhotoFullView();
 }
 
 function closeScene() {
