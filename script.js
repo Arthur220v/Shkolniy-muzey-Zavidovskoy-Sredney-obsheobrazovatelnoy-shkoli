@@ -159,8 +159,8 @@ const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XLI", title: "Петухов Н.В.", detailTitle: "Петухов Николай Васильевич", left: "16.9%", top: "71.72%" },
   { numeral: "XLII", title: "Вечерняя Москва", image: "Oni_srazhalis_za_rodinu(9)_(XLII).jpg", left: "49%", top: "26.1%" },
   { numeral: "XLIII", title: "Участники ВОВ", image: "Oni_srazhalis_za_rodinu(9)_(XLIII).jpg", left: "81.5%", top: "28.2%" },
-  { numeral: "XLIV", title: "Раздел XLIV", left: "81.5%", top: "49.7%", disabled: true },
-  { numeral: "XLV", title: "Раздел XLV", left: "81.5%", top: "71.3%", disabled: true },
+  { numeral: "XLIV", title: "Ф.Ф.Ахалкин", detailTitle: "Фёдор Фёдорович Ахалкин", left: "81.5%", top: "49.7%" },
+  { numeral: "XLV", title: "Улыбка солдата", image: "Oni_srazhalis_za_rodinu(9)_(XLV).jpg", left: "81.5%", top: "71.3%" },
 ];
 const OSVOBOZHDENIYE_ZAVIDOVO_MARKERS = [
   {
