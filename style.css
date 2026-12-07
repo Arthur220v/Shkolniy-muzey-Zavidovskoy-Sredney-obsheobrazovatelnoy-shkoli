@@ -2745,7 +2745,8 @@ body.modal-open {
   height: 34px;
 }
 
-.tour-right-passage {
+.tour-right-passage,
+.tour-left-passage {
   left: 71%;
   top: 60%;
   width: 54px;
@@ -2755,13 +2756,20 @@ body.modal-open {
   animation: directionPulse 2.2s ease-in-out infinite;
 }
 
-.tour-right-passage svg {
+.tour-left-passage {
+  left: 40%;
+}
+
+.tour-right-passage svg,
+.tour-left-passage svg {
   transform: rotate(180deg);
   animation: rightPassageArrowNudge 1.5s ease-in-out infinite;
 }
 
 .tour-right-passage:hover,
-.tour-right-passage:focus-visible {
+.tour-left-passage:hover,
+.tour-right-passage:focus-visible,
+.tour-left-passage:focus-visible {
   transform: translateY(-3px);
 }
 
@@ -3734,13 +3742,19 @@ body.modal-open {
     line-height: 1;
   }
 
-  .tour-right-passage {
+  .tour-right-passage,
+  .tour-left-passage {
     left: 70%;
     width: 46px;
     height: 46px;
   }
 
-  .tour-right-passage svg {
+  .tour-left-passage {
+    left: 40%;
+  }
+
+  .tour-right-passage svg,
+  .tour-left-passage svg {
     width: 32px;
     height: 32px;
   }

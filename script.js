@@ -957,6 +957,26 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
   },
 ];
 
+const LEFT_LONGITUDINAL_OBJECTS = [
+  { number: "1", color: "blue", left: "21%", top: "86.3%" },
+  { number: "2", color: "blue", left: "6.2%", top: "68.5%" },
+  { number: "3", color: "blue", left: "32%", top: "71.4%" },
+  { number: "4", color: "blue", left: "36.3%", top: "62.7%" },
+  { number: "5", color: "blue", left: "37.2%", top: "54.2%" },
+  { number: "6", color: "blue", left: "34%", top: "41.9%" },
+  { number: "7", color: "blue", left: "44.2%", top: "53%" },
+  { number: "8", color: "blue", left: "42.5%", top: "48.4%" },
+  { number: "9", color: "blue", left: "41.3%", top: "44.7%" },
+  { number: "10", color: "blue", left: "32.8%", top: "48.1%" },
+  { number: "11", color: "blue", left: "58.8%", top: "56.9%" },
+  { number: "12", color: "red", left: "19.2%", top: "45.7%" },
+  { number: "13", color: "red", left: "60.8%", top: "43.2%" },
+  { number: "14", color: "red", left: "61.3%", top: "48.1%" },
+  { number: "15", color: "red", left: "65%", top: "50.1%" },
+  { number: "16", color: "red", left: "75.1%", top: "45.8%" },
+  { number: "17", color: "red", left: "90.7%", top: "44.5%" },
+];
+
 const SCENES = {
   [SVO_STAND_ID]: {
     image: "Stend_ob_SVO(8).jpg",
@@ -1229,11 +1249,13 @@ const mapImage = document.getElementById("mapImage");
 const mapMarkers = document.getElementById("mapMarkers");
 const tourContinue = document.getElementById("tourContinue");
 const tourRightPassage = document.getElementById("tourRightPassage");
+const tourLeftPassage = document.getElementById("tourLeftPassage");
 const tourBack = document.getElementById("tourBack");
 const tourPrevious = document.getElementById("tourPrevious");
 const mobileMapWarning = document.getElementById("mobileMapWarning");
 const tourHint = document.getElementById("tourHint");
 const hintContent = document.getElementById("hintContent");
+const hintText = document.getElementById("hintText");
 const hintLegend = document.getElementById("hintLegend");
 const hintLegendToggle = document.getElementById("hintLegendToggle");
 const hintRestore = document.getElementById("restoreHint");
@@ -1301,6 +1323,8 @@ function encodePath(dir, file, preserveImageFormat = false) {
     /^interior_of_the_museum_entrance(?:_hits_for_markers)?\.(?:png|jpe?g|webp)$/i.test(imageFile);
   const isUpdatedLongitudinalMap = dir === IMAGE_DIR &&
     file === "facing_two_longitudinal_(interactive).png";
+  const isUpdatedLeftLongitudinalMap = dir === IMAGE_DIR &&
+    file === "left_longitudinal_view.png";
   const isUpdatedMotovilinAudio = dir === AUDIO_DIR &&
     file === "audio_for_museum_entrance_left_soviet_soldier_photo_info_about_image.mp3";
   const isUpdatedVaraksinoAudio = dir === AUDIO_DIR &&
@@ -1317,11 +1341,12 @@ function encodePath(dir, file, preserveImageFormat = false) {
     ? `${path}?v=20261108-1`
     : isUpdatedEntranceMap ? `${path}?v=20261108-2`
       : isUpdatedLongitudinalMap ? `${path}?v=20261127-longitudinal-1`
-        : isUpdatedMotovilinAudio ? `${path}?v=20261118-1`
-          : isUpdatedMedicalDisplayAudio ? `${path}?v=20261130-1`
-            : isUpdatedVaraksinoAudio || isUpdatedVaraksinoText ? `${path}?v=20261115-2`
-              : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3`
-                : isUpdatedZavidovoStandAudio ? `${path}?v=20261204-zavidovo-stand-1` : path;
+        : isUpdatedLeftLongitudinalMap ? `${path}?v=20261207-left-longitudinal-1`
+          : isUpdatedMotovilinAudio ? `${path}?v=20261118-1`
+            : isUpdatedMedicalDisplayAudio ? `${path}?v=20261130-1`
+              : isUpdatedVaraksinoAudio || isUpdatedVaraksinoText ? `${path}?v=20261115-2`
+                : isUpdatedZavidovoXXIV ? `${path}?v=20261121-xxiv-3`
+                  : isUpdatedZavidovoStandAudio ? `${path}?v=20261204-zavidovo-stand-1` : path;
 }
 
 function createPanZoom(viewport, world) {
@@ -2380,17 +2405,45 @@ function renderRightLongitudinalMarkers() {
   });
 }
 
+function renderLeftLongitudinalMarkers() {
+  mapMarkers.innerHTML = "";
+  LEFT_LONGITUDINAL_OBJECTS.forEach((item) => {
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.disabled = true;
+    pin.className = `map-pin longitudinal-pin left-longitudinal-pin ${item.color} is-disabled`;
+    pin.style.left = item.left;
+    pin.style.top = item.top;
+    pin.setAttribute("aria-label", `Метка ${item.number}`);
+    pin.title = `Метка ${item.number}`;
+
+    const dot = document.createElement("span");
+    dot.className = "pin-dot";
+    dot.textContent = item.number;
+    pin.appendChild(dot);
+    mapMarkers.appendChild(pin);
+  });
+}
+
 async function switchTourMap(image, alt, renderMarkers, showContinue, immediate) {
   const imagePath = encodePath(IMAGE_DIR, image);
   const transitionId = ++mapTransitionId;
   const updateView = () => {
     clearMapPinFocus();
     mapImage.alt = alt;
+    hintText.textContent = image === "left_longitudinal_view.png"
+      ? "Метки пронумерованы; описание экспонатов появится позже."
+      : "Чтобы узнать информацию об экспонате, нажмите на отметку.";
     renderMarkers();
     tourContinue.hidden = !showContinue;
-    tourBack.hidden = showContinue || image === "Right_longitudinal_view.png";
+    tourBack.hidden = showContinue ||
+      image === "Right_longitudinal_view.png" ||
+      image === "left_longitudinal_view.png";
     tourRightPassage.hidden = image !== "facing_two_longitudinal_(interactive).png";
-    tourPrevious.hidden = image !== "Right_longitudinal_view.png";
+    tourLeftPassage.hidden = image !== "facing_two_longitudinal_(interactive).png";
+    tourPrevious.hidden =
+      image !== "Right_longitudinal_view.png" &&
+      image !== "left_longitudinal_view.png";
     if (mapImage.getAttribute("src") !== imagePath) mapImage.src = imagePath;
   };
 
@@ -2447,6 +2500,16 @@ function showRightLongitudinalMap() {
     "Right_longitudinal_view.png",
     "Правый продольный проход школьного музея",
     renderRightLongitudinalMarkers,
+    false,
+    false
+  );
+}
+
+function showLeftLongitudinalMap() {
+  return switchTourMap(
+    "left_longitudinal_view.png",
+    "Левый продольный проход школьного музея",
+    renderLeftLongitudinalMarkers,
     false,
     false
   );
@@ -2849,6 +2912,11 @@ tourRightPassage.addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
   void showRightLongitudinalMap();
+});
+tourLeftPassage.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  void showLeftLongitudinalMap();
 });
 tourBack.addEventListener("click", () => showEntranceMap());
 tourPrevious.addEventListener("click", () => showPreviousLongitudinalMap());
