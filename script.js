@@ -1036,7 +1036,7 @@ const LEFT_LONGITUDINAL_OBJECTS = [
   { number: "7", color: "blue", left: "44.2%", top: "53%" },
   { number: "8", color: "blue", left: "42.5%", top: "48.4%" },
   { number: "9", color: "blue", left: "41.3%", top: "44.7%" },
-  { number: "10", color: "blue", left: "32.8%", top: "48.1%" },
+  { number: "10", color: "blue", left: "31.3%", top: "48.1%" },
   { number: "11", color: "blue", left: "58.8%", top: "56.9%" },
   { number: "12", color: "red", left: "19.2%", top: "45.7%" },
   {
@@ -1059,7 +1059,7 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     image: "left_longitudinal_view(17).png",
     labelPosition: "left",
   },
-  { number: "18", color: "red", left: "36%", top: "44.9%" },
+  { number: "18", color: "red", left: "37.5%", top: "44.9%" },
 ];
 
 const SCENES = {
