@@ -1255,7 +1255,6 @@ const tourPrevious = document.getElementById("tourPrevious");
 const mobileMapWarning = document.getElementById("mobileMapWarning");
 const tourHint = document.getElementById("tourHint");
 const hintContent = document.getElementById("hintContent");
-const hintText = document.getElementById("hintText");
 const hintLegend = document.getElementById("hintLegend");
 const hintLegendToggle = document.getElementById("hintLegendToggle");
 const hintRestore = document.getElementById("restoreHint");
@@ -2431,9 +2430,6 @@ async function switchTourMap(image, alt, renderMarkers, showContinue, immediate)
   const updateView = () => {
     clearMapPinFocus();
     mapImage.alt = alt;
-    hintText.textContent = image === "left_longitudinal_view.png"
-      ? "Метки пронумерованы; описание экспонатов появится позже."
-      : "Чтобы узнать информацию об экспонате, нажмите на отметку.";
     renderMarkers();
     tourContinue.hidden = !showContinue;
     tourBack.hidden = showContinue ||
