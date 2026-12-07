@@ -531,6 +531,26 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(2)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(3)": makeExhibit(
+    "left_longitudinal_view(3)",
+    "Сундук-I",
+    {
+      image: "left_longitudinal_view(3).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(3)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(3)_info_about_image.mp3",
+    }
+  ),
+  "left_longitudinal_view(4)": makeExhibit(
+    "left_longitudinal_view(4)",
+    "Сундук II",
+    {
+      image: "left_longitudinal_view(4).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(4)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(4)_info_about_image.mp3",
+    }
+  ),
   "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
     image: "Shkaf(5).jpg",
     preserveImageFormat: true,
@@ -995,8 +1015,22 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Русский традиционный костюм",
     exhibitId: "left_longitudinal_view(2)",
   },
-  { number: "3", color: "blue", left: "32%", top: "71.4%" },
-  { number: "4", color: "blue", left: "36.3%", top: "62.7%" },
+  {
+    number: "3",
+    color: "blue",
+    left: "32%",
+    top: "71.4%",
+    title: "Сундук-I",
+    exhibitId: "left_longitudinal_view(3)",
+  },
+  {
+    number: "4",
+    color: "blue",
+    left: "36.3%",
+    top: "62.7%",
+    title: "Сундук II",
+    exhibitId: "left_longitudinal_view(4)",
+  },
   { number: "5", color: "blue", left: "37.2%", top: "54.2%" },
   { number: "6", color: "blue", left: "34%", top: "41.9%" },
   { number: "7", color: "blue", left: "44.2%", top: "53%" },
