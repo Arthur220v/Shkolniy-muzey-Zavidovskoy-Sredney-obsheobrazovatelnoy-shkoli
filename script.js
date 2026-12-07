@@ -974,7 +974,15 @@ const LEFT_LONGITUDINAL_OBJECTS = [
   { number: "14", color: "red", left: "61.3%", top: "48.1%" },
   { number: "15", color: "red", left: "65%", top: "50.1%" },
   { number: "16", color: "red", left: "75.1%", top: "45.8%" },
-  { number: "17", color: "red", left: "90.7%", top: "44.5%" },
+  {
+    number: "17",
+    color: "red",
+    left: "90.7%",
+    top: "44.5%",
+    title: "Карта Тверской области",
+    image: "left_longitudinal_view(17).png",
+    labelPosition: "left",
+  },
 ];
 
 const SCENES = {
@@ -2409,17 +2417,45 @@ function renderLeftLongitudinalMarkers() {
   LEFT_LONGITUDINAL_OBJECTS.forEach((item) => {
     const pin = document.createElement("button");
     pin.type = "button";
-    pin.disabled = true;
-    pin.className = `map-pin longitudinal-pin left-longitudinal-pin ${item.color} is-disabled`;
+    const isDisabled = !item.image;
+    const labelText = item.title || `Метка ${item.number}`;
+    pin.disabled = isDisabled;
+    pin.className = `map-pin longitudinal-pin left-longitudinal-pin ${item.color}${isDisabled ? " is-disabled" : ""}`;
     pin.style.left = item.left;
     pin.style.top = item.top;
-    pin.setAttribute("aria-label", `Метка ${item.number}`);
-    pin.title = `Метка ${item.number}`;
+    pin.dataset.labelPosition = item.labelPosition || "below";
+    pin.setAttribute(
+      "aria-label",
+      isDisabled ? labelText : `Открыть фото на весь экран: ${labelText}`
+    );
+    pin.setAttribute("aria-disabled", String(isDisabled));
+    pin.title = labelText;
 
+    const glow = document.createElement("span");
+    glow.className = "pin-glow";
     const dot = document.createElement("span");
     dot.className = "pin-dot";
     dot.textContent = item.number;
-    pin.appendChild(dot);
+    pin.append(glow, dot);
+
+    if (item.title) {
+      const label = document.createElement("span");
+      label.className = "pin-label";
+      const title = document.createElement("span");
+      title.className = "pin-label-text";
+      title.textContent = item.title;
+      label.appendChild(title);
+      pin.appendChild(label);
+    }
+
+    if (item.image) {
+      pin.addEventListener("click", (event) => {
+        if (!isVisibleMarkerClick(event, ".pin-dot, .pin-label")) return;
+        event.stopPropagation();
+        openImageLightbox(encodePath(IMAGE_DIR, item.image, true), item.title);
+      });
+    }
+    addMapPinFocus(pin);
     mapMarkers.appendChild(pin);
   });
 }
