@@ -511,6 +511,26 @@ function audioFileForExhibit(key, textFile) {
 }
 
 Object.assign(EXHIBITS, {
+  "left_longitudinal_view(1)": makeExhibit(
+    "left_longitudinal_view(1)",
+    "Деревянная самопрялка",
+    {
+      image: "left_longitudinal_view(1).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(1)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(1)_info_about_image.mp3",
+    }
+  ),
+  "left_longitudinal_view(2)": makeExhibit(
+    "left_longitudinal_view(2)",
+    "Русский традиционный костюм",
+    {
+      image: "left_longitudinal_view(2).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(2)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(2)_info_about_image.mp3",
+    }
+  ),
   "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
     image: "Shkaf(5).jpg",
     preserveImageFormat: true,
@@ -958,8 +978,22 @@ const RIGHT_LONGITUDINAL_OBJECTS = [
 ];
 
 const LEFT_LONGITUDINAL_OBJECTS = [
-  { number: "1", color: "blue", left: "21%", top: "86.3%" },
-  { number: "2", color: "blue", left: "6.2%", top: "68.5%" },
+  {
+    number: "1",
+    color: "blue",
+    left: "21%",
+    top: "86.3%",
+    title: "Деревянная самопрялка",
+    exhibitId: "left_longitudinal_view(1)",
+  },
+  {
+    number: "2",
+    color: "blue",
+    left: "6.2%",
+    top: "68.5%",
+    title: "Русский традиционный костюм",
+    exhibitId: "left_longitudinal_view(2)",
+  },
   { number: "3", color: "blue", left: "32%", top: "71.4%" },
   { number: "4", color: "blue", left: "36.3%", top: "62.7%" },
   { number: "5", color: "blue", left: "37.2%", top: "54.2%" },
@@ -2424,7 +2458,7 @@ function renderLeftLongitudinalMarkers() {
   LEFT_LONGITUDINAL_OBJECTS.forEach((item) => {
     const pin = document.createElement("button");
     pin.type = "button";
-    const isDisabled = !item.image;
+    const isDisabled = !item.image && !item.exhibitId;
     const labelText = item.title || `Метка ${item.number}`;
     pin.disabled = isDisabled;
     pin.className = `map-pin longitudinal-pin left-longitudinal-pin ${item.color}${isDisabled ? " is-disabled" : ""}`;
@@ -2433,7 +2467,11 @@ function renderLeftLongitudinalMarkers() {
     pin.dataset.labelPosition = item.labelPosition || "below";
     pin.setAttribute(
       "aria-label",
-      isDisabled ? labelText : `Открыть фото на весь экран: ${labelText}`
+      isDisabled
+        ? labelText
+        : item.exhibitId
+          ? `Открыть информацию: ${labelText}`
+          : `Открыть фото на весь экран: ${labelText}`
     );
     pin.setAttribute("aria-disabled", String(isDisabled));
     pin.title = labelText;
@@ -2455,11 +2493,15 @@ function renderLeftLongitudinalMarkers() {
       pin.appendChild(label);
     }
 
-    if (item.image) {
+    if (item.image || item.exhibitId) {
       pin.addEventListener("click", (event) => {
         if (!isVisibleMarkerClick(event, ".pin-dot, .pin-label")) return;
         event.stopPropagation();
-        openImageLightbox(encodePath(IMAGE_DIR, item.image, true), item.title);
+        if (item.exhibitId) {
+          openExhibit(item.exhibitId, encodePath(IMAGE_DIR, "left_longitudinal_view.png"));
+        } else {
+          openImageLightbox(encodePath(IMAGE_DIR, item.image, true), item.title);
+        }
       });
     }
     addMapPinFocus(pin);
