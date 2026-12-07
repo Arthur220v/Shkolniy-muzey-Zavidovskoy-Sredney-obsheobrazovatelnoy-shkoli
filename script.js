@@ -1956,12 +1956,18 @@ function renderNestedMarkers(container, spots, blurSrc) {
     area.style.top = spot.top;
     area.style.width = spot.width;
     area.style.height = spot.height;
-    area.setAttribute("aria-label", `Открыть информацию: ${spot.title}`);
+    const isGraduatePhoto = spot.id.startsWith("vipuskniki_1941g(9)_");
+    area.setAttribute(
+      "aria-label",
+      isGraduatePhoto
+        ? `Открыть фотографию на весь экран: ${spot.title}`
+        : `Открыть информацию: ${spot.title}`
+    );
 
     const label = document.createElement("span");
     const isLongLabel = spot.id.startsWith("Stend_about_Chechnya_Afghanistan_WWII(1)_") &&
       (spot.id.endsWith("_(II)") || spot.id.endsWith("_(III)"));
-    const isGraduateLabel = spot.id.startsWith("vipuskniki_1941g(9)_");
+    const isGraduateLabel = isGraduatePhoto;
     const isBocharovLabel = spot.id === "Pamyatniy_znak_Bocharovu_N.P_(II)_(XXXVI)";
     label.className = `hot-area-label${spot.labelPosition === "above" ? " is-above" : ""}${isLongLabel ? " is-long" : ""}${isGraduateLabel ? " is-graduate" : ""}${isBocharovLabel ? " is-bocharov" : ""}`;
     label.textContent = spot.title;
@@ -1973,6 +1979,10 @@ function renderNestedMarkers(container, spots, blurSrc) {
         event.stopPropagation();
         if (spot.book) {
           openBook(spot.book.pages, spot.book.title);
+          return;
+        }
+        if (isGraduatePhoto) {
+          openImageLightbox(encodePath(IMAGE_DIR, `${spot.id}.jpg`, true), spot.title);
           return;
         }
         openExhibit(spot.id, blurSrc);
