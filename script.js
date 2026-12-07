@@ -991,6 +991,7 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     color: "blue",
     left: "6.2%",
     top: "68.5%",
+    labelPosition: "right",
     title: "Русский традиционный костюм",
     exhibitId: "left_longitudinal_view(2)",
   },
