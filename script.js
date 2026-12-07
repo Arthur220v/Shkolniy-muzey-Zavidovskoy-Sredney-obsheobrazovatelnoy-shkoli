@@ -1025,6 +1025,7 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     image: "left_longitudinal_view(17).png",
     labelPosition: "left",
   },
+  { number: "18", color: "red", left: "36%", top: "44.9%" },
 ];
 
 const SCENES = {
