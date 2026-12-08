@@ -551,6 +551,26 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(4)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(5)": makeExhibit(
+    "left_longitudinal_view(5)",
+    "Радиоприёмник «DAINA»",
+    {
+      image: "left_longitudinal_view(5).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(5)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(5)_info_about_image.mp3",
+    }
+  ),
+  "left_longitudinal_view(10)": makeExhibit(
+    "left_longitudinal_view(10)",
+    "«Дети, бегущие от грозы»",
+    {
+      image: "left_longitudinal_view(10).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(10)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(10)_info_about_image.mp3",
+    }
+  ),
   "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
     image: "Shkaf(5).jpg",
     preserveImageFormat: true,
@@ -1031,12 +1051,26 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Сундук II",
     exhibitId: "left_longitudinal_view(4)",
   },
-  { number: "5", color: "blue", left: "37.2%", top: "54.2%" },
+  {
+    number: "5",
+    color: "blue",
+    left: "37.2%",
+    top: "54.2%",
+    title: "Радиоприёмник «DAINA»",
+    exhibitId: "left_longitudinal_view(5)",
+  },
   { number: "6", color: "blue", left: "34%", top: "41.9%" },
   { number: "7", color: "blue", left: "44.2%", top: "53%" },
   { number: "8", color: "blue", left: "42.5%", top: "48.4%" },
   { number: "9", color: "blue", left: "41.3%", top: "44.7%" },
-  { number: "10", color: "blue", left: "31.3%", top: "48.1%" },
+  {
+    number: "10",
+    color: "blue",
+    left: "31.3%",
+    top: "48.1%",
+    title: "«Дети, бегущие от грозы»",
+    exhibitId: "left_longitudinal_view(10)",
+  },
   { number: "11", color: "blue", left: "58.8%", top: "56.9%" },
   { number: "12", color: "red", left: "19.2%", top: "45.7%" },
   {
