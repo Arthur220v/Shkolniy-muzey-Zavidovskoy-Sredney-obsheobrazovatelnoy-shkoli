@@ -614,6 +614,16 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(10)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(11)": makeExhibit(
+    "left_longitudinal_view(11)",
+    "Старинная домашняя утварь",
+    {
+      image: "left_longitudinal_view(11).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(11)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(11)_info_about_image.mp3",
+    }
+  ),
   "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
     image: "Shkaf(5).jpg",
     preserveImageFormat: true,
@@ -1142,7 +1152,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "«Дети, бегущие от грозы»",
     exhibitId: "left_longitudinal_view(10)",
   },
-  { number: "11", color: "blue", left: "58.8%", top: "56.9%" },
+  {
+    number: "11",
+    color: "blue",
+    left: "58.8%",
+    top: "56.9%",
+    title: "Старинная домашняя утварь",
+    exhibitId: "left_longitudinal_view(11)",
+  },
   { number: "12", color: "red", left: "19.2%", top: "45.7%" },
   {
     number: "13",
