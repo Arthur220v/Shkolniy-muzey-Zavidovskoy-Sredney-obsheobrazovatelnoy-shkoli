@@ -571,6 +571,16 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(6)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(7)": makeExhibit(
+    "left_longitudinal_view(7)",
+    "Самовар и чайная утварь",
+    {
+      image: "left_longitudinal_view(7).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(7)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(7)_info_about_image.mp3",
+    }
+  ),
   "left_longitudinal_view(8)": makeExhibit(
     "left_longitudinal_view(8)",
     "Образцы советской пионерской формы",
@@ -1088,7 +1098,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Настенные механические часы",
     exhibitId: "left_longitudinal_view(6)",
   },
-  { number: "7", color: "blue", left: "44.2%", top: "53%" },
+  {
+    number: "7",
+    color: "blue",
+    left: "44.2%",
+    top: "53%",
+    title: "Самовар и чайная утварь",
+    exhibitId: "left_longitudinal_view(7)",
+  },
   {
     number: "8",
     color: "blue",
