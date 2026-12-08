@@ -561,6 +561,16 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(5)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(6)": makeExhibit(
+    "left_longitudinal_view(6)",
+    "Настенные механические часы",
+    {
+      image: "left_longitudinal_view(6).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(6)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(6)_info_about_image.mp3",
+    }
+  ),
   "left_longitudinal_view(10)": makeExhibit(
     "left_longitudinal_view(10)",
     "«Дети, бегущие от грозы»",
@@ -1060,7 +1070,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Радиоприёмник «DAINA»",
     exhibitId: "left_longitudinal_view(5)",
   },
-  { number: "6", color: "blue", left: "34%", top: "41.9%" },
+  {
+    number: "6",
+    color: "blue",
+    left: "34%",
+    top: "41.9%",
+    title: "Настенные механические часы",
+    exhibitId: "left_longitudinal_view(6)",
+  },
   { number: "7", color: "blue", left: "44.2%", top: "53%" },
   { number: "8", color: "blue", left: "42.5%", top: "48.4%" },
   { number: "9", color: "blue", left: "41.3%", top: "44.7%" },
