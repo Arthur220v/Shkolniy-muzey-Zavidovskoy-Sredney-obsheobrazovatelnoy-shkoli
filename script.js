@@ -592,6 +592,16 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(8)_info_about_image.mp3",
     }
   ),
+  "left_longitudinal_view(9)": makeExhibit(
+    "left_longitudinal_view(9)",
+    "«Ленин на охоте»",
+    {
+      image: "left_longitudinal_view(9).jpg",
+      preserveImageFormat: true,
+      textFile: "left_longitudinal_view(9)_info_about_image.txt",
+      audioFile: "audio_for_left_longitudinal_view(9)_info_about_image.mp3",
+    }
+  ),
   "left_longitudinal_view(10)": makeExhibit(
     "left_longitudinal_view(10)",
     "«Дети, бегущие от грозы»",
@@ -1115,7 +1125,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Образцы советской пионерской формы",
     exhibitId: "left_longitudinal_view(8)",
   },
-  { number: "9", color: "blue", left: "41.3%", top: "44.7%" },
+  {
+    number: "9",
+    color: "blue",
+    left: "41.3%",
+    top: "44.7%",
+    title: "«Ленин на охоте»",
+    exhibitId: "left_longitudinal_view(9)",
+  },
   {
     number: "10",
     color: "blue",
