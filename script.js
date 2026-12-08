@@ -153,6 +153,7 @@ const OSVOBOZHDENIYE_KALININA_ID = "Osvobozhdeniye_Kalinina(12)";
 const OSVOBOZHDENIYE_ZAVIDOVO_ID = "Stend_Osvobozhdeniye_Zavidovo(11)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
+const LEFT_WEAVING_FACTORY_ID = "left_longitudinal_view(16)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
@@ -1135,7 +1136,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
   },
   { number: "14", color: "red", left: "61.3%", top: "48.1%" },
   { number: "15", color: "red", left: "65%", top: "50.1%" },
-  { number: "16", color: "red", left: "75.1%", top: "45.8%" },
+  {
+    number: "16",
+    color: "red",
+    left: "75.1%",
+    top: "45.8%",
+    title: "Плетельная фабрика",
+    sceneId: LEFT_WEAVING_FACTORY_ID,
+  },
   {
     number: "17",
     color: "red",
@@ -1231,6 +1239,23 @@ const SCENES = {
       { id: "vipuskniki_1941g(9)_(XXXI)", title: "Херсонский Владимир", left: "36%", top: "54%", width: "13%", height: "24%" },
       { id: "vipuskniki_1941g(9)_(XXXIII)", title: "Савинков Николай", left: "52%", top: "54%", width: "13%", height: "24%" },
       { id: "vipuskniki_1941g(9)_(XXXV)", title: "Закунов Александр", left: "68%", top: "54%", width: "13%", height: "24%" },
+    ],
+  },
+  [LEFT_WEAVING_FACTORY_ID]: {
+    image: "left_longitudinal_view(16).jpg",
+    title: "Плетельная фабрика",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: [
+      { numeral: "I", title: "I", left: "25.7%", top: "29%", disabled: true },
+      { numeral: "II", title: "II", left: "51.2%", top: "29%", disabled: true },
+      { numeral: "III", title: "III", left: "77%", top: "29%", disabled: true },
+      { numeral: "IV", title: "IV", left: "25.7%", top: "44.4%", disabled: true },
+      { numeral: "V", title: "V", left: "51.2%", top: "44.4%", disabled: true },
+      { numeral: "VI", title: "VI", left: "77%", top: "44.4%", disabled: true },
+      { numeral: "VII", title: "VII", left: "25.7%", top: "59.8%", disabled: true },
+      { numeral: "VIII", title: "VIII", left: "51.2%", top: "59.8%", disabled: true },
+      { numeral: "IX", title: "IX", left: "77%", top: "59.8%", disabled: true },
     ],
   },
   [TRUZHENIKI_TYLA_ID]: {
@@ -2590,7 +2615,7 @@ function renderLeftLongitudinalMarkers() {
   LEFT_LONGITUDINAL_OBJECTS.forEach((item) => {
     const pin = document.createElement("button");
     pin.type = "button";
-    const isDisabled = !item.image && !item.exhibitId;
+    const isDisabled = !item.image && !item.exhibitId && !item.sceneId;
     const labelText = item.title || `Метка ${item.number}`;
     pin.disabled = isDisabled;
     pin.className = `map-pin longitudinal-pin left-longitudinal-pin ${item.color}${isDisabled ? " is-disabled" : ""}`;
@@ -2601,7 +2626,9 @@ function renderLeftLongitudinalMarkers() {
       "aria-label",
       isDisabled
         ? labelText
-        : item.exhibitId
+        : item.sceneId
+          ? `Открыть стенд: ${labelText}`
+          : item.exhibitId
           ? `Открыть информацию: ${labelText}`
           : `Открыть фото на весь экран: ${labelText}`
     );
@@ -2625,11 +2652,13 @@ function renderLeftLongitudinalMarkers() {
       pin.appendChild(label);
     }
 
-    if (item.image || item.exhibitId) {
+    if (item.image || item.exhibitId || item.sceneId) {
       pin.addEventListener("click", (event) => {
         if (!isVisibleMarkerClick(event, ".pin-dot, .pin-label")) return;
         event.stopPropagation();
-        if (item.exhibitId) {
+        if (item.sceneId) {
+          openScene(item.sceneId);
+        } else if (item.exhibitId) {
           openExhibit(item.exhibitId, encodePath(IMAGE_DIR, "left_longitudinal_view.png"));
         } else {
           openImageLightbox(encodePath(IMAGE_DIR, item.image, true), item.title);
@@ -2832,11 +2861,13 @@ function openScene(id) {
     id === "Stend_about_Zavidovo_history(2)" ||
       id === TRUZHENIKI_TYLA_ID ||
       id === OSVOBOZHDENIYE_KALININA_ID ||
-    id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
-      id === SVO_STAND_ID
+      id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
+      id === SVO_STAND_ID ||
+      id === LEFT_WEAVING_FACTORY_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
   scene.classList.toggle("is-svo-scene", id === SVO_STAND_ID);
+  scene.classList.toggle("is-left-weaving-factory-scene", id === LEFT_WEAVING_FACTORY_ID);
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);
