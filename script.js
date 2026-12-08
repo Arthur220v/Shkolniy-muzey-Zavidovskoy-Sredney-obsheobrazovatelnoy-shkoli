@@ -598,6 +598,7 @@ Object.assign(EXHIBITS, {
     {
       image: "left_longitudinal_view(9).jpg",
       preserveImageFormat: true,
+      fullViewImage: "left_longitudinal_view(9).jpg",
       textFile: "left_longitudinal_view(9)_info_about_image.txt",
       audioFile: "audio_for_left_longitudinal_view(9)_info_about_image.mp3",
     }
