@@ -1390,7 +1390,14 @@ const SCENES = {
         left: "22.1%",
         top: "61.6%",
       },
-      { numeral: "XVII", left: "50.9%", top: "61.7%", disabled: true },
+      {
+        numeral: "XVII",
+        title: "История Завидовской плетельной фабрики",
+        fullViewImage: "left_longitudinal_view(15)_(XVII).jpg",
+        audioFile: "audio_for_left_longitudinal_view(15)_(XVII).mp3",
+        left: "50.9%",
+        top: "61.7%",
+      },
       {
         numeral: "XVIII",
         title: "Склад фабрики",
@@ -1587,6 +1594,7 @@ const carousel = document.getElementById("carousel");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxAudio = document.getElementById("lightboxAudio");
 const eventPhotoButton = document.getElementById("eventPhotoButton");
 const eventPhoto = document.getElementById("eventPhoto");
 const eventCaption = document.getElementById("eventCaption");
@@ -2093,10 +2101,17 @@ function openLightbox(direction = 0) {
   });
 }
 
-function openImageLightbox(src, caption) {
+function openImageLightbox(src, caption, audioFile = null) {
   const requestId = ++lightboxRequestId;
   lightboxGalleryMode = false;
   clearTimeout(lightboxCloseTimer);
+  lightboxAudio.pause();
+  lightboxAudio.removeAttribute("src");
+  lightboxAudio.hidden = !audioFile;
+  if (audioFile) {
+    lightboxAudio.src = encodePath(AUDIO_DIR, audioFile);
+    lightboxAudio.load();
+  }
   lightbox.classList.add("is-exhibit-image");
   lightbox.classList.remove("is-closing");
   lightbox.setAttribute("aria-hidden", "false");
@@ -2193,6 +2208,10 @@ function navigateLightbox(direction) {
 
 function closeLightbox() {
   lightboxRequestId += 1;
+  lightboxAudio.pause();
+  lightboxAudio.removeAttribute("src");
+  lightboxAudio.hidden = true;
+  lightboxAudio.load();
   lightbox.classList.remove("is-open");
   lightbox.classList.add("is-closing");
   lightboxImage.classList.remove("is-shown");
@@ -2333,7 +2352,7 @@ function addMapPinFocus(pin, container = mapMarkers) {
 }
 
 function renderSceneNumerals(container, numerals, blurSrc) {
-  (numerals || []).forEach(({ numeral, title, exhibitId, fullViewImage, left, top, disabled }) => {
+  (numerals || []).forEach(({ numeral, title, exhibitId, fullViewImage, audioFile, left, top, disabled }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.disabled = Boolean(disabled);
@@ -2355,7 +2374,7 @@ function renderSceneNumerals(container, numerals, blurSrc) {
     button.setAttribute("aria-disabled", String(Boolean(disabled)));
     if (fullViewImage) {
       button.addEventListener("click", () => {
-        openImageLightbox(encodePath(IMAGE_DIR, fullViewImage, true), title || numeral);
+        openImageLightbox(encodePath(IMAGE_DIR, fullViewImage, true), title || numeral, audioFile);
       });
     } else if (exhibitId) {
       button.addEventListener("click", () => openExhibit(exhibitId, blurSrc));

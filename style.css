@@ -1826,6 +1826,15 @@ footer {
   margin: 0;
 }
 
+.lightbox-audio {
+  position: absolute;
+  z-index: 1;
+  bottom: 3.5rem;
+  left: 50%;
+  width: min(360px, calc(100vw - 2rem));
+  transform: translateX(-50%);
+}
+
 .lightbox-nav {
   position: absolute;
   top: 50%;
