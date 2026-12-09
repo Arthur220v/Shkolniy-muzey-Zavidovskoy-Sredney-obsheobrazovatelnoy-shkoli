@@ -1376,8 +1376,20 @@ const SCENES = {
         left: "49.3%",
         top: "47.6%",
       },
-      { numeral: "XV", left: "80.6%", top: "47.4%", disabled: true },
-      { numeral: "XVI", left: "22.1%", top: "61.6%", disabled: true },
+      {
+        numeral: "XV",
+        title: "Работница у прядильной машины",
+        fullViewImage: "left_longitudinal_view(15)_(XV).jpg",
+        left: "80.6%",
+        top: "47.4%",
+      },
+      {
+        numeral: "XVI",
+        title: "Беседа с работниками фабрики",
+        fullViewImage: "left_longitudinal_view(15)_(XVI).jpg",
+        left: "22.1%",
+        top: "61.6%",
+      },
       { numeral: "XVII", left: "50.9%", top: "61.7%", disabled: true },
       {
         numeral: "XVIII",
