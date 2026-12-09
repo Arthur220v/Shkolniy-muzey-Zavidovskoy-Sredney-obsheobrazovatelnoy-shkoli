@@ -154,6 +154,7 @@ const OSVOBOZHDENIYE_ZAVIDOVO_ID = "Stend_Osvobozhdeniye_Zavidovo(11)";
 const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
 const LEFT_WEAVING_FACTORY_ID = "left_longitudinal_view(16)";
+const LEFT_PEASANT_LIFE_ID = "left_longitudinal_view(14)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
@@ -1169,7 +1170,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Карта Калининской области",
     image: "left_longitudinal_view(13).png",
   },
-  { number: "14", color: "red", left: "61.3%", top: "48.1%" },
+  {
+    number: "14",
+    color: "red",
+    left: "61.3%",
+    top: "48.1%",
+    title: "Крестьянский быт и Детский сад",
+    sceneId: LEFT_PEASANT_LIFE_ID,
+  },
   { number: "15", color: "red", left: "65%", top: "50.1%" },
   {
     number: "16",
@@ -1274,6 +1282,19 @@ const SCENES = {
       { id: "vipuskniki_1941g(9)_(XXXI)", title: "Херсонский Владимир", left: "36%", top: "54%", width: "13%", height: "24%" },
       { id: "vipuskniki_1941g(9)_(XXXIII)", title: "Савинков Николай", left: "52%", top: "54%", width: "13%", height: "24%" },
       { id: "vipuskniki_1941g(9)_(XXXV)", title: "Закунов Александр", left: "68%", top: "54%", width: "13%", height: "24%" },
+    ],
+  },
+  [LEFT_PEASANT_LIFE_ID]: {
+    image: "left_longitudinal_view(14).jpg",
+    title: "Крестьянский быт и Детский сад",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: [
+      { numeral: "XXI", title: "XXI", left: "41%", top: "35%", disabled: true },
+      { numeral: "XXII", title: "XXII", left: "64%", top: "35%", disabled: true },
+      { numeral: "XXIII", title: "XXIII", left: "23.5%", top: "69.5%", disabled: true },
+      { numeral: "XXIV", title: "XXIV", left: "43%", top: "69.5%", disabled: true },
+      { numeral: "XXV", title: "XXV", left: "63%", top: "69.5%", disabled: true },
     ],
   },
   [LEFT_WEAVING_FACTORY_ID]: {
@@ -2898,11 +2919,13 @@ function openScene(id) {
       id === OSVOBOZHDENIYE_KALININA_ID ||
       id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
       id === SVO_STAND_ID ||
-      id === LEFT_WEAVING_FACTORY_ID
+      id === LEFT_WEAVING_FACTORY_ID ||
+      id === LEFT_PEASANT_LIFE_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
   scene.classList.toggle("is-svo-scene", id === SVO_STAND_ID);
   scene.classList.toggle("is-left-weaving-factory-scene", id === LEFT_WEAVING_FACTORY_ID);
+  scene.classList.toggle("is-left-peasant-life-scene", id === LEFT_PEASANT_LIFE_ID);
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);
