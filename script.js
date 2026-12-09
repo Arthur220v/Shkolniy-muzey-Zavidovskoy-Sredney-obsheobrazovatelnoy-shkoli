@@ -156,6 +156,7 @@ const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
 const LEFT_WEAVING_FACTORY_ID = "left_longitudinal_view(16)";
 const LEFT_PEASANT_LIFE_ID = "left_longitudinal_view(14)";
 const LEFT_FACTORY_WORKERS_ID = "left_longitudinal_view(15)";
+const LEFT_FACTORY_WORKERS_HISTORY_ID = "left_longitudinal_view(15)_(XVII)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
@@ -624,6 +625,16 @@ Object.assign(EXHIBITS, {
       preserveImageFormat: true,
       textFile: "left_longitudinal_view(11)_info_about_image.txt",
       audioFile: "audio_for_left_longitudinal_view(11)_info_about_image.mp3",
+    }
+  ),
+  [LEFT_FACTORY_WORKERS_HISTORY_ID]: makeExhibit(
+    LEFT_FACTORY_WORKERS_HISTORY_ID,
+    "История Завидовской плетельной фабрики",
+    {
+      image: "left_longitudinal_view(15)_(XVII).jpg",
+      preserveImageFormat: true,
+      textFile: null,
+      audioFile: "audio_for_left_longitudinal_view(15)_(XVII).mp3",
     }
   ),
   "Shkaf(5)": makeExhibit("Shkaf(5)", "Шкаф", {
@@ -1393,8 +1404,7 @@ const SCENES = {
       {
         numeral: "XVII",
         title: "История Завидовской плетельной фабрики",
-        fullViewImage: "left_longitudinal_view(15)_(XVII).jpg",
-        audioFile: "audio_for_left_longitudinal_view(15)_(XVII).mp3",
+        exhibitId: LEFT_FACTORY_WORKERS_HISTORY_ID,
         left: "50.9%",
         top: "61.7%",
       },
@@ -1594,7 +1604,6 @@ const carousel = document.getElementById("carousel");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxCaption = document.getElementById("lightboxCaption");
-const lightboxAudio = document.getElementById("lightboxAudio");
 const eventPhotoButton = document.getElementById("eventPhotoButton");
 const eventPhoto = document.getElementById("eventPhoto");
 const eventCaption = document.getElementById("eventCaption");
@@ -2101,17 +2110,10 @@ function openLightbox(direction = 0) {
   });
 }
 
-function openImageLightbox(src, caption, audioFile = null) {
+function openImageLightbox(src, caption) {
   const requestId = ++lightboxRequestId;
   lightboxGalleryMode = false;
   clearTimeout(lightboxCloseTimer);
-  lightboxAudio.pause();
-  lightboxAudio.removeAttribute("src");
-  lightboxAudio.hidden = !audioFile;
-  if (audioFile) {
-    lightboxAudio.src = encodePath(AUDIO_DIR, audioFile);
-    lightboxAudio.load();
-  }
   lightbox.classList.add("is-exhibit-image");
   lightbox.classList.remove("is-closing");
   lightbox.setAttribute("aria-hidden", "false");
@@ -2208,10 +2210,6 @@ function navigateLightbox(direction) {
 
 function closeLightbox() {
   lightboxRequestId += 1;
-  lightboxAudio.pause();
-  lightboxAudio.removeAttribute("src");
-  lightboxAudio.hidden = true;
-  lightboxAudio.load();
   lightbox.classList.remove("is-open");
   lightbox.classList.add("is-closing");
   lightboxImage.classList.remove("is-shown");
@@ -2352,7 +2350,7 @@ function addMapPinFocus(pin, container = mapMarkers) {
 }
 
 function renderSceneNumerals(container, numerals, blurSrc) {
-  (numerals || []).forEach(({ numeral, title, exhibitId, fullViewImage, audioFile, left, top, disabled }) => {
+  (numerals || []).forEach(({ numeral, title, exhibitId, fullViewImage, left, top, disabled }) => {
     const button = document.createElement("button");
     button.type = "button";
     button.disabled = Boolean(disabled);
@@ -2374,7 +2372,7 @@ function renderSceneNumerals(container, numerals, blurSrc) {
     button.setAttribute("aria-disabled", String(Boolean(disabled)));
     if (fullViewImage) {
       button.addEventListener("click", () => {
-        openImageLightbox(encodePath(IMAGE_DIR, fullViewImage, true), title || numeral, audioFile);
+        openImageLightbox(encodePath(IMAGE_DIR, fullViewImage, true), title || numeral);
       });
     } else if (exhibitId) {
       button.addEventListener("click", () => openExhibit(exhibitId, blurSrc));
