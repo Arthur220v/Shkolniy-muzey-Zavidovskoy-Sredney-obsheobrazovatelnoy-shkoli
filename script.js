@@ -155,6 +155,7 @@ const SVO_STAND_ID = "Stend_ob_SVO(8)";
 const ONI_SRAZHALIS_ZA_RODINU_ID = "Oni_srazhalis_za_rodinu(9)";
 const LEFT_WEAVING_FACTORY_ID = "left_longitudinal_view(16)";
 const LEFT_PEASANT_LIFE_ID = "left_longitudinal_view(14)";
+const LEFT_FACTORY_WORKERS_ID = "left_longitudinal_view(15)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
@@ -1178,7 +1179,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Крестьянский быт и Детский сад",
     sceneId: LEFT_PEASANT_LIFE_ID,
   },
-  { number: "15", color: "red", left: "65%", top: "50.1%" },
+  {
+    number: "15",
+    color: "red",
+    left: "65%",
+    top: "50.1%",
+    title: "Рабочие фабрики",
+    sceneId: LEFT_FACTORY_WORKERS_ID,
+  },
   {
     number: "16",
     color: "red",
@@ -1325,6 +1333,25 @@ const SCENES = {
         left: "61%",
         top: "69.5%",
       },
+    ],
+  },
+  [LEFT_FACTORY_WORKERS_ID]: {
+    image: "left_longitudinal_view(15).jpg",
+    title: "Рабочие фабрики",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: [
+      { numeral: "X", left: "22.1%", top: "31.3%", disabled: true },
+      { numeral: "XI", left: "51.6%", top: "31.3%", disabled: true },
+      { numeral: "XII", left: "80.1%", top: "31.6%", disabled: true },
+      { numeral: "XIII", left: "22%", top: "47.2%", disabled: true },
+      { numeral: "XIV", left: "49.3%", top: "47.6%", disabled: true },
+      { numeral: "XV", left: "80.6%", top: "47.4%", disabled: true },
+      { numeral: "XVI", left: "22.1%", top: "61.6%", disabled: true },
+      { numeral: "XVII", left: "50.9%", top: "61.7%", disabled: true },
+      { numeral: "XVIII", left: "79.8%", top: "61.7%", disabled: true },
+      { numeral: "XIX", left: "22.1%", top: "75.3%", disabled: true },
+      { numeral: "XX", left: "80.1%", top: "75.3%", disabled: true },
     ],
   },
   [LEFT_WEAVING_FACTORY_ID]: {
@@ -2950,12 +2977,14 @@ function openScene(id) {
       id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
       id === SVO_STAND_ID ||
       id === LEFT_WEAVING_FACTORY_ID ||
-      id === LEFT_PEASANT_LIFE_ID
+      id === LEFT_PEASANT_LIFE_ID ||
+      id === LEFT_FACTORY_WORKERS_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
   scene.classList.toggle("is-svo-scene", id === SVO_STAND_ID);
   scene.classList.toggle("is-left-weaving-factory-scene", id === LEFT_WEAVING_FACTORY_ID);
   scene.classList.toggle("is-left-peasant-life-scene", id === LEFT_PEASANT_LIFE_ID);
+  scene.classList.toggle("is-left-factory-workers-scene", id === LEFT_FACTORY_WORKERS_ID);
   const requestId = ++sceneRequestId;
   clearTimeout(sceneCloseTimer);
   scenePhoto.src = encodePath(IMAGE_DIR, data.image, data.preserveImageFormat);

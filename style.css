@@ -3523,13 +3523,15 @@ body.modal-open {
 }
 
 .scene.is-left-weaving-factory-scene .scene-numeral-button:disabled,
-.scene.is-left-peasant-life-scene .scene-numeral-button:disabled {
+.scene.is-left-peasant-life-scene .scene-numeral-button:disabled,
+.scene.is-left-factory-workers-scene .scene-numeral-button:disabled {
   cursor: not-allowed;
   opacity: 1;
 }
 
 .scene.is-left-weaving-factory-scene .scene-numeral-button:disabled .scene-numeral-label,
-.scene.is-left-peasant-life-scene .scene-numeral-button:disabled .scene-numeral-label {
+.scene.is-left-peasant-life-scene .scene-numeral-button:disabled .scene-numeral-label,
+.scene.is-left-factory-workers-scene .scene-numeral-button:disabled .scene-numeral-label {
   opacity: 1;
 }
 
