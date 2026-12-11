@@ -6324,4 +6324,14 @@ html[data-theme="light"] .scene.is-numeral-button-scene .scene-numeral-button:fo
     right: 0.4rem;
   }
 }
-
+/* Исправление прокрутки окна экспоната на телефонах */
+@media (max-width: 860px) {
+  .exhibit-card {
+    max-height: calc(100vh - 6.5rem);
+    max-height: calc(100dvh - 6.5rem);
+    margin: 4.5rem auto 2rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
