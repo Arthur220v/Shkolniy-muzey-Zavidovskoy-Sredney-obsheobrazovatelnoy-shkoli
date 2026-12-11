@@ -1221,7 +1221,13 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     image: "left_longitudinal_view(17).png",
     labelPosition: "left",
   },
-  { number: "18", color: "red", left: "37.5%", top: "44.9%" },
+ {
+  number: "18",
+  color: "red",
+  left: "37.5%",
+  top: "44.9%",
+  title: "Конаковский фаянсовый завод",
+},
 ];
 
 const SCENES = {
