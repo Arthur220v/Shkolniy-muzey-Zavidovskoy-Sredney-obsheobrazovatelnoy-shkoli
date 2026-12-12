@@ -2854,7 +2854,7 @@ body.modal-open {
 .longitudinal-pin .pin-dot {
   display: grid;
   place-items: center;
-  color: #071428;
+  color: transparent;
   font: 800 0.8rem/1 "Manrope", "Segoe UI", sans-serif;
   width: 22px;
   height: 22px;
