@@ -1184,14 +1184,14 @@ const LEFT_LONGITUDINAL_OBJECTS = [
     title: "Старинная домашняя утварь",
     exhibitId: "left_longitudinal_view(11)",
   },
-{
-  number: "12",
-  color: "red",
-  left: "19.2%",
-  top: "45.7%",
-  title: "Тверской народный костюм",
-  exhibitId: "left_longitudinal_view(12)",
-},
+  {
+    number: "12",
+    color: "red",
+    left: "19.2%",
+    top: "45.7%",
+    title: "Тверской народный костюм",
+    sceneId: LEFT_TVER_COSTUME_ID,
+  },
   {
     number: "13",
     color: "red",
