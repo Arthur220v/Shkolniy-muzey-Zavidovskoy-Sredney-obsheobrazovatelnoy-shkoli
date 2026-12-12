@@ -627,6 +627,16 @@ Object.assign(EXHIBITS, {
       audioFile: "audio_for_left_longitudinal_view(11)_info_about_image.mp3",
     }
   ),
+    "left_longitudinal_view(12)": makeExhibit(
+    "left_longitudinal_view(12)",
+    "Тверской народный костюм",
+    {
+      image: "left_longitudinal_view(12).jpg",
+      preserveImageFormat: true,
+      textFile: null,
+      audioFile: null,
+    }
+  ),
   [LEFT_FACTORY_WORKERS_HISTORY_ID]: makeExhibit(
     LEFT_FACTORY_WORKERS_HISTORY_ID,
     "История Завидовской плетельной фабрики",
