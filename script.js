@@ -1179,6 +1179,7 @@ const LEFT_LONGITUDINAL_OBJECTS = [
   left: "19.2%",
   top: "45.7%",
   title: "Тверской народный костюм",
+  exhibitId: "left_longitudinal_view(12)",
 },
   {
     number: "13",
