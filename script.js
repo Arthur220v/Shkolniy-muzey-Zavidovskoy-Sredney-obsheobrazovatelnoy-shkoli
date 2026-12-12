@@ -3074,9 +3074,10 @@ function openScene(id) {
       id === OSVOBOZHDENIYE_KALININA_ID ||
       id === OSVOBOZHDENIYE_ZAVIDOVO_ID ||
       id === SVO_STAND_ID ||
-      id === LEFT_WEAVING_FACTORY_ID ||
+           id === LEFT_WEAVING_FACTORY_ID ||
       id === LEFT_PEASANT_LIFE_ID ||
-      id === LEFT_FACTORY_WORKERS_ID
+      id === LEFT_FACTORY_WORKERS_ID ||
+      id === LEFT_TVER_COSTUME_ID
   );
   scene.classList.toggle("is-osvobozhdeniye-kalinina-scene", id === OSVOBOZHDENIYE_KALININA_ID);
   scene.classList.toggle("is-svo-scene", id === SVO_STAND_ID);
