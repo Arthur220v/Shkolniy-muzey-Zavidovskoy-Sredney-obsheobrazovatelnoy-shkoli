@@ -6331,6 +6331,9 @@ html[data-theme="light"] .scene.is-numeral-button-scene .scene-numeral-button:fo
     max-height: calc(100dvh - 6.5rem);
     margin: 4.5rem auto 2rem;
     overflow-y: auto;
+    .left-longitudinal-pin .pin-dot {
+  font-size: 0;
+}
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
   }
