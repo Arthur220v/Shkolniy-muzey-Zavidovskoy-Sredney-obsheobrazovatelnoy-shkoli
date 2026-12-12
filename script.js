@@ -158,6 +158,7 @@ const LEFT_PEASANT_LIFE_ID = "left_longitudinal_view(14)";
 const LEFT_FACTORY_WORKERS_ID = "left_longitudinal_view(15)";
 const LEFT_FACTORY_WORKERS_HISTORY_ID = "left_longitudinal_view(15)_(XVII)";
 const LEFT_TVER_COSTUME_ID = "left_longitudinal_view(12)";
+const LEFT_KONAKOVO_FAIENCE_ID = "left_longitudinal_view(18)";
 const ONI_SRAZHALIS_ZA_RODINU_MARKERS = [
   { numeral: "XXXIX", title: "Командир КР", detailTitle: "Командир Конной разведки", left: "15.2%", top: "26.5%" },
   { numeral: "XL", title: "Зунтов Н.К", detailTitle: "Зунтов Николай Константинович", left: "16.9%", top: "47.25%" },
