@@ -1368,6 +1368,13 @@ const SCENES = {
     spots: [],
     romanNumerals: [],
   },
+  [LEFT_KONAKOVO_FAIENCE_ID]: {
+  image: "left_longitudinal_view(18).jpg",
+  title: "Конаковский фаянсовый завод",
+  preserveImageFormat: true,
+  spots: [],
+  romanNumerals: [],
+},
   [LEFT_FACTORY_WORKERS_ID]: {
     image: "left_longitudinal_view(15).jpg",
     title: "Рабочие фабрики",
