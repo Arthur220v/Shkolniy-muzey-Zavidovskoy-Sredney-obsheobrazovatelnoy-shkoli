@@ -1360,6 +1360,13 @@ const SCENES = {
       },
     ],
   },
+    [LEFT_TVER_COSTUME_ID]: {
+    image: "left_longitudinal_view(12).jpg",
+    title: "Тверской народный костюм",
+    preserveImageFormat: true,
+    spots: [],
+    romanNumerals: [],
+  },
   [LEFT_FACTORY_WORKERS_ID]: {
     image: "left_longitudinal_view(15).jpg",
     title: "Рабочие фабрики",
